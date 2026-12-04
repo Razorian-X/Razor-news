@@ -479,10 +479,12 @@ function predAt(ev) {
 }
 
 /* ========= Fetching ========= */
-const isLocal = u => { try { return new URL(u, location.href).origin === location.origin; } catch (e) { return false; } };
+// Base folder app: razor.my/FxNews (tanpa "/") tetap dianggap folder FxNews/
+const APP_BASE = (() => { let p = location.pathname; if (!p.endsWith('/') && !/\.[a-z0-9]+$/i.test(p)) p += '/'; return location.origin + p; })();
+const isLocal = u => { try { return new URL(u, APP_BASE).origin === location.origin; } catch (e) { return false; } };
 async function fetchText(url) {
   if (isLocal(url)) { // fail dalam repo sendiri (GitHub Actions) → terus, tanpa proxy, elak cache
-    const r = await fetch(new URL(url, location.href).href + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'});
+    const r = await fetch(new URL(url, APP_BASE).href + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), {cache: 'no-store'});
     if (!r.ok) throw new Error('HTTP ' + r.status + (r.status === 404 ? ' (fail data belum wujud, semak GitHub Actions)' : ''));
     return await r.text();
   }
@@ -771,7 +773,7 @@ function setupPWA() {
   try {
     const i512 = makeIcon(512), i192 = makeIcon(192), i180 = makeIcon(180);
     $('#lnkApple').href = i180; $('#lnkIcon').href = i192;
-    const base = location.href.split('#')[0];
+    const base = APP_BASE; // start_url sentiasa folder app (dengan "/")
     const man = {name: 'Razor News Signal', short_name: 'Razor News', start_url: base, scope: base.replace(/[^/]*$/, ''), display: 'standalone', orientation: 'portrait', background_color: '#0b0f14', theme_color: '#0b0f14',
       icons: [{src: i192, sizes: '192x192', type: 'image/png', purpose: 'any'}, {src: i512, sizes: '512x512', type: 'image/png', purpose: 'any maskable'}]};
     $('#lnkManifest').href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(man));
