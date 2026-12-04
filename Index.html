@@ -287,7 +287,7 @@ const IMPW = {High:3, Medium:2, Low:1, Holiday:0};
 const PAIRS = ['EURUSD','GBPUSD','USDJPY','XAUUSD','AUDUSD','USDCAD','USDCHF','NZDUSD','EURJPY','GBPJPY','EURGBP','AUDJPY','EURAUD','EURCHF','GBPAUD','AUDNZD','CADJPY','CHFJPY','NZDJPY','GBPCHF'];
 const FXN = {trend:'Arah konsensus (F vs P)', surprise:'Momentum surprise data', news:'Sentimen berita', manual:'Bias manual'};
 const DEF = {
-  proxy: 'https://api.allorigins.win/raw?url=',
+  proxy: 'https://razor-proxy.razor-finance.workers.dev/?url=',
   calUrls: ['https://nfs.faireconomy.media/ff_calendar_thisweek.json'],
   feeds: ['https://www.fxstreet.com/rss/news', 'https://www.investing.com/rss/news_1.rss'],
   calEvery: 60, newsEvery: 10,
@@ -297,6 +297,8 @@ let S = Object.assign({}, DEF, store.get('settings', {}));
 S.w = Object.assign({}, DEF.w, S.w || {});
 // migrasi v3: feed FF update sejam sekali & sekat request kerap → 1 URL, min 60 minit
 if (S.v !== 3) { S.calUrls = DEF.calUrls.slice(); S.calEvery = Math.max(+S.calEvery || 60, 60); S.v = 3; store.set('settings', S); }
+// migrasi v4: tukar proxy awam lama kepada proxy Cloudflare sendiri
+if (S.v4 !== 1) { if (!S.proxy || /allorigins/.test(S.proxy)) S.proxy = DEF.proxy; S.v4 = 1; store.set('settings', S); }
 let archive = store.get('archive', {});   // id -> event
 let actuals = store.get('actuals', {});   // id -> {actual, price}
 let manual  = store.get('manual', {});    // id -> -100..100
@@ -475,8 +477,8 @@ function predAt(ev) {
 
 /* ========= Fetching ========= */
 async function fetchText(url) {
-  const tries = [url];
-  if (S.proxy) tries.push(S.proxy.includes('{url}') ? S.proxy.replace('{url}', encodeURIComponent(url)) : S.proxy + encodeURIComponent(url));
+  // Ada proxy → guna proxy SAHAJA (request terus dari browser tetap sampai ke server & makan had permintaan)
+  const tries = S.proxy ? [S.proxy.includes('{url}') ? S.proxy.replace('{url}', encodeURIComponent(url)) : S.proxy + encodeURIComponent(url)] : [url];
   let err;
   for (const u of tries) {
     try {
