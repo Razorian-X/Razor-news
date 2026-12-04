@@ -170,7 +170,7 @@ pre{background:#05080b;border:1px solid var(--line);border-radius:10px;padding:1
       <textarea id="sCals" style="min-height:60px"></textarea>
       <label class="f">RSS feed berita (satu URL satu baris)</label>
       <textarea id="sFeeds"></textarea>
-      <div class="wrow" style="margin-top:12px"><span>Refresh kalendar</span><input type="number" id="sCalEvery" min="5" style="width:80px"><span class="mut">minit</span></div>
+      <div class="wrow" style="margin-top:12px"><span>Refresh kalendar</span><input type="number" id="sCalEvery" min="60" style="width:80px"><span class="mut">minit</span></div>
       <div class="wrow" style="margin-top:8px"><span>Refresh berita</span><input type="number" id="sNewsEvery" min="3" style="width:80px"><span class="mut">minit</span></div>
     </div>
 
@@ -288,13 +288,15 @@ const PAIRS = ['EURUSD','GBPUSD','USDJPY','XAUUSD','AUDUSD','USDCAD','USDCHF','N
 const FXN = {trend:'Arah konsensus (F vs P)', surprise:'Momentum surprise data', news:'Sentimen berita', manual:'Bias manual'};
 const DEF = {
   proxy: 'https://api.allorigins.win/raw?url=',
-  calUrls: ['https://nfs.faireconomy.media/ff_calendar_thisweek.json', 'https://nfs.faireconomy.media/ff_calendar_nextweek.json'],
+  calUrls: ['https://nfs.faireconomy.media/ff_calendar_thisweek.json'],
   feeds: ['https://www.fxstreet.com/rss/news', 'https://www.investing.com/rss/news_1.rss'],
-  calEvery: 30, newsEvery: 10,
+  calEvery: 60, newsEvery: 10,
   w: {trend:15, surprise:40, news:30, manual:15}
 };
 let S = Object.assign({}, DEF, store.get('settings', {}));
 S.w = Object.assign({}, DEF.w, S.w || {});
+// migrasi v3: feed FF update sejam sekali & sekat request kerap → 1 URL, min 60 minit
+if (S.v !== 3) { S.calUrls = DEF.calUrls.slice(); S.calEvery = Math.max(+S.calEvery || 60, 60); S.v = 3; store.set('settings', S); }
 let archive = store.get('archive', {});   // id -> event
 let actuals = store.get('actuals', {});   // id -> {actual, price}
 let manual  = store.get('manual', {});    // id -> -100..100
@@ -506,18 +508,18 @@ function importCal(txt) {
 async function loadCalendar(force) {
   const age = Date.now() - meta.calAt;
   if (!force && age < S.calEvery * 6e4) return;
-  if (force && age < 2 * 6e4) { toast('Kalendar baru dikemas kini. Tunggu 2 minit (had feed).'); return; }
+  if (force && age < 15 * 6e4) { toast('Kalendar dikemas kini kurang 15 minit lalu. Feed FF update sejam sekali, jadi berita sahaja di-refresh.'); return; }
   try {
     let n = 0;
     const urls = (S.calUrls && S.calUrls.length ? S.calUrls : DEF.calUrls);
     for (let i = 0; i < urls.length; i++) {
       try { n += importCal(await fetchText(urls[i])); }
-      catch (e) { if (i === 0) throw e; } // feed tambahan (cth. minggu depan) gagal = abaikan
+      catch (e) { if (i === 0) throw e; } // feed tambahan gagal = abaikan
     }
     meta.calAt = Date.now(); meta.calErr = '';
     if (force) toast(`Kalendar: ${n} event USD dikemas kini`);
   } catch (e) {
-    meta.calErr = e.message; meta.calAt = Date.now() - S.calEvery * 6e4 + 3 * 6e4; // cuba semula dalam ~3 min
+    meta.calErr = e.message; meta.calAt = Date.now() - S.calEvery * 6e4 + 30 * 6e4; // kena sekat/gagal → cuba semula dalam ~30 min
     toast('Kalendar gagal: ' + e.message);
   }
 }
@@ -799,7 +801,7 @@ const bindS = (sel, fn) => $(sel).addEventListener('change', e => { fn(e.target.
 bindS('#sProxy', v => S.proxy = v.trim());
 bindS('#sCals', v => { const a = v.split('\n').map(x => x.trim()).filter(Boolean); S.calUrls = a.length ? a : DEF.calUrls; });
 bindS('#sFeeds', v => S.feeds = v.split('\n').map(x => x.trim()).filter(Boolean));
-bindS('#sCalEvery', v => S.calEvery = Math.max(5, +v || 30));
+bindS('#sCalEvery', v => S.calEvery = Math.max(60, +v || 60));
 bindS('#sNewsEvery', v => S.newsEvery = Math.max(3, +v || 10));
 $('#wBox').addEventListener('input', e => { const k = e.target.dataset.w; if (!k) return; S.w[k] = +e.target.value; $('#wv-' + k).textContent = S.w[k]; });
 $('#wBox').addEventListener('change', () => { saveS(); snapshotAll(); renderSignals(); });
