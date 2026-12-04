@@ -22,7 +22,7 @@ jobs:
           os.makedirs('data', exist_ok=True)
           jobs = [
               ('https://nfs.faireconomy.media/ff_calendar_thisweek.json', 'data/calendar.json', 'json'),
-              ('https://www.fxstreet.com/rss/news', 'data/fxstreet.xml', 'xml'),
+              ('https://news.google.com/rss/search?q=%22federal+reserve%22+OR+%22us+dollar%22+OR+%22gold+price%22+when:2d&hl=en-US&gl=US&ceid=US:en', 'data/gnews.xml', 'xml'),
               ('https://www.investing.com/rss/news_1.rss', 'data/investing.xml', 'xml'),
           ]
           for url, path, kind in jobs:
