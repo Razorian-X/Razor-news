@@ -77,25 +77,27 @@ jobs:
                       if r[i10]: res['DGS10'].append([day, float(r[i10])])
               for k in res: res[k] = sorted(dict(res[k]).items())[-60:]   # buang tarikh berulang
               return res
-          tr = None
+          # US Treasury dahulu (stabil dari GitHub); FRED hanya backup (selalu timeout dari GitHub)
+          try:
+              tr = treasury()
+          except Exception as e:
+              tr = {}; print('GAGAL Treasury', e)
           for sid in ['DGS2', 'DGS10']:
-              ser = None
-              try:
-                  rows = list(csv.reader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}', timeout=60).decode())))
-                  ser = [[r[0], float(r[1])] for r in rows[1:] if len(r) > 1 and r[1] not in ('', '.')][-60:]
-                  print('OK    FRED', sid, ser[-1])
-              except Exception as e:
-                  print('GAGAL FRED', sid, e, '-> cuba US Treasury')
+              ser = tr.get(sid) or None
+              if ser:
+                  print('OK    Treasury', sid, ser[-1])
+              else:
                   try:
-                      tr = tr or treasury()
-                      if tr[sid]: ser = tr[sid]; print('OK    Treasury', sid, ser[-1])
-                  except Exception as e2:
-                      print('GAGAL Treasury', sid, e2)
+                      rows = list(csv.reader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}', timeout=20).decode())))
+                      ser = [[r[0], float(r[1])] for r in rows[1:] if len(r) > 1 and r[1] not in ('', '.')][-60:]
+                      print('OK    FRED', sid, ser[-1])
+                  except Exception as e:
+                      print('GAGAL FRED', sid, e)
               out[sid] = ser or old.get(sid, [])
           json.dump(out, open('data/yields.json', 'w'))
           PY
 
-      - name: Analisis headline dengan Gemini
+      - name: Analisis headline dengan AI
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
