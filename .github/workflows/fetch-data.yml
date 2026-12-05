@@ -148,10 +148,11 @@ jobs:
                   l = ((lk.text or '').strip() or lk.get('href', '')) if lk is not None else ''
                   if not t: continue
                   hid = l or t
-                  if now - when(it) > maxage or hid in items or hid in seen: continue
+                  pts = when(it)
+                  if now - pts > maxage or hid in items or hid in seen: continue
                   desc = re.sub(r'<[^>]+>|\s+', ' ', text(it, 'description', 'summary', 'content')).strip()
                   prompt = f'[OFFICIAL] {t} :: {desc[:300]}' if off and desc else (f'[OFFICIAL] {t}' if off else t)
-                  seen.add(hid); new.append((hid, t, prompt, off))
+                  seen.add(hid); new.append((hid, t, prompt, off, int(pts)))
           new = new[:120]
           print('Headline baru:', len(new))
           SYS = ("You are a forex news analyst. For each numbered headline, judge its likely short-term impact "
@@ -170,7 +171,7 @@ jobs:
           def ask(batch):
               global used
               body = {'system_instruction': {'parts': [{'text': SYS}]},
-                      'contents': [{'role': 'user', 'parts': [{'text': '\n'.join(f'{i}. {p}' for i, (_, _, p, _) in enumerate(batch))}]}],
+                      'contents': [{'role': 'user', 'parts': [{'text': '\n'.join(f'{i}. {p}' for i, (_, _, p, _, _) in enumerate(batch))}]}],
                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}
               last = None
               for m in ([used] if used else MODELS):
@@ -198,9 +199,9 @@ jobs:
                       for o in ask(batch):
                           i = int(o.get('i', -1))
                           if 0 <= i < len(batch):
-                              hid, t, _, off = batch[i]
+                              hid, t, _, off, pts = batch[i]
                               items[hid] = {'t': t, 'rel': clamp(o.get('rel'), 0.0), 'usd': clamp(o.get('usd')),
-                                            'gold': clamp(o.get('gold')), 'why': str(o.get('why', ''))[:120], 'at': int(now), 'off': off}
+                                            'gold': clamp(o.get('gold')), 'why': str(o.get('why', ''))[:120], 'at': int(now), 'off': off, 'ts': pts}
                               n += 1
                       print('AI OK   batch', k // 40 + 1, ':', n, 'headline (model', used + ')')
                   except Exception as e:
@@ -212,6 +213,172 @@ jobs:
           db['updated'] = int(now); db['model'] = used or db.get('model', '')
           json.dump(db, open(PATH, 'w'), ensure_ascii=False)
           print('Jumlah dalam sentiment.json:', len(items))
+          PY
+
+      - name: Kira signal & AI review event
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, math, os, re, time, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          KEY = os.environ.get('GEMINI_API_KEY', '')
+          MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash']
+          REVIEW_EVERY = 3 * 3600          # AI review setiap event: setiap 3 jam
+          W = {'trend': 15, 'news': 30, 'yield': 20, 'ai': 35}   # pemberat robot (tanpa actual & bias manual)
+          now = time.time(); H = 3600; D = 86400
+          def load(p, d):
+              try: return json.load(open(p))
+              except Exception: return d
+          cal = load('data/calendar.json', [])
+          sent = load('data/sentiment.json', {}).get('items', {})
+          Y = load('data/yields.json', {})
+          old = load('data/signals.json', {}).get('events', {})
+          def num(v):
+              m = re.match(r'^[<>~]?\s*(-?\d*\.?\d+)\s*([KMBT%]?)', str(v or '').strip().replace(',', ''), re.I)
+              return float(m.group(1)) * {'K': 1e3, 'M': 1e6, 'B': 1e9, 'T': 1e12}.get(m.group(2).upper(), 1) if m else None
+          INV = re.compile(r'unemploy|jobless|claimant|claims', re.I)
+          CATS = [('emp', r'employ|payroll|jobless|claims|claimant|unemploy|\badp\b|jolts|\bjob|earnings|wage'),
+                  ('inf', r'cpi|ppi|pce|inflation|price'),
+                  ('gro', r'gdp|pmi|ism|retail|industrial|production|sales|manufactur|services|sentiment|confidence|housing|building|durable|trade|spending'),
+                  ('rate', r'rate|bank|fomc|statement|minutes|speaks|monetary|policy|press conference|testif')]
+          HCAT = {'emp': r'\bjobs?\b|payroll|\bnfp\b|employ|labou?r|wage|claims',
+                  'inf': r'inflation|\bcpi\b|\bppi\b|\bpce\b|prices?\b',
+                  'gro': r'\bgdp\b|growth|\bpmi\b|retail|manufactur|economy|recession|spending|consumer',
+                  'rate': r'\brates?\b|hike|\bcut|hawk|dove|dovish|central bank|policy|\bfed\b|fomc|speech|testimony'}
+          def cat(t):
+              for k, r in CATS:
+                  if re.search(r, t, re.I): return k
+              return 'other'
+          def ets(e):
+              try: return datetime.fromisoformat(e['date']).timestamp()
+              except Exception: return None
+          def clamp(v, a=-1.0): return max(a, min(1.0, float(v or 0)))
+          def trend_fx(e):
+              f, p = num(e.get('forecast')), num(e.get('previous'))
+              if f is None or p is None: return None
+              v = math.tanh((f - p) / max(abs(p) * 0.05, 1e-9)) * (-1 if INV.search(e['title']) else 1)
+              return {'v': v, 'txt': f"Forecast {e['forecast']} vs previous {e['previous']}: " +
+                      ('hampir sama' if abs(v) < 0.05 else 'consensus jangka data lebih baik untuk USD' if v > 0 else 'consensus jangka data lebih lemah untuk USD')}
+          def heads(e, ref, hours):
+              c, out = cat(e['title']), []
+              for a in sent.values():
+                  if a.get('rel', 0) < 0.3: continue
+                  age = (ref - a.get('ts', a.get('at', now))) / H
+                  if age < 0 or age > hours: continue
+                  same = c != 'other' and re.search(HCAT[c], a.get('t', ''), re.I)
+                  w = math.exp(-age / 24) * (2.5 if same else 1) * a['rel'] * (2 if a.get('off') else 1)
+                  out.append((w, clamp((a.get('usd', 0) - a.get('gold', 0)) / 2), a))
+              return sorted(out, key=lambda x: -x[0])
+          def news_fx(e, ref):
+              hs = heads(e, ref, 48); nw = sum(w for w, _, _ in hs)
+              if not hs or nw <= 0: return None
+              v = sum(w * c for w, c, _ in hs) / nw * min(1, len(hs) / 5)
+              noff = sum(1 for _, _, a in hs if a.get('off'))
+              return {'v': v, 'txt': f'{len(hs)} headline relevan dalam 48 jam ({noff} rasmi), dinilai AI; kesan pada USD ' +
+                      ('positif' if v > 0.05 else 'negatif' if v < -0.05 else 'bercampur')}
+          def yield_fx(ref):
+              d = datetime.fromtimestamp(ref, timezone.utc).strftime('%Y-%m-%d')
+              def ch(k):
+                  a = [r for r in Y.get(k, []) if r[0] <= d]
+                  return (a[-1][1] - a[-6][1]) * 100 if len(a) >= 6 else None
+              c2, c10 = ch('DGS2'), ch('DGS10')
+              if c2 is None and c10 is None: return None
+              bp = c2 * 0.6 + c10 * 0.4 if (c2 is not None and c10 is not None) else (c2 if c2 is not None else c10)
+              v = math.tanh(bp / 20); f = lambda x: '—' if x is None else f'{x:+.0f}'
+              return {'v': v, 'txt': f'5 hari dagangan: 2Y {f(c2)} bp, 10Y {f(c10)} bp → ' +
+                      ('yield naik, menyokong USD (tekan gold)' if v > 0.05 else 'yield turun, melemahkan USD (sokong gold)' if v < -0.05 else 'hampir tiada perubahan')}
+          def gold_of(fx):
+              ks = [k for k in fx if fx[k]]; tw = sum(W[k] for k in ks)
+              if not tw: return 50, 0
+              s = sum(W[k] * fx[k]['v'] for k in ks); ab = sum(W[k] * abs(fx[k]['v']) for k in ks)
+              agree = abs(s) / ab if ab else 0; conf = 100 * tw / sum(W.values()) * (0.4 + 0.6 * agree)
+              gp = round(50 - 50 * s / tw)
+              return gp, (0 if abs(gp - 50) < 8 or agree < 0.5 or conf < 35 else (1 if gp > 50 else -1))
+          evs = []
+          for e in cal:
+              t = ets(e)
+              if e.get('country') != 'USD' or e.get('impact') != 'High' or t is None: continue
+              if t < now - 3 * D or t > now + 10 * D: continue
+              e = dict(e); e['id'] = f"USD|{e['title']}|{e['date']}"; e['t'] = t; evs.append(e)
+          # ---------- AI review (event akan datang dalam 7 hari) ----------
+          SYS = ("You are a macro and forex analyst forecasting US economic releases and Fed events. For each EVENT, estimate "
+                 "whether the actual outcome will surprise in a USD-positive or USD-negative direction versus the forecast, and "
+                 "the likely gold (XAUUSD) reaction at release. Use only the information given (headlines already scored by "
+                 "another model, official Fed/BLS/BEA items marked [OFF], yields, and the week's other events). If evidence is "
+                 "thin or mixed, give low confidence. Return ONLY a JSON array, one object per event: {\"k\": event index, "
+                 "\"surprise\": -1..1 (positive = outcome better for USD than forecast: higher for normal indicators, lower for "
+                 "'lower is better' indicators, more hawkish than expected for Fed events), \"gold\": -1..1 (positive = gold up), "
+                 "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words}.")
+          def gemini(prompt):
+              body = {'system_instruction': {'parts': [{'text': SYS}]},
+                      'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
+                      'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}
+              last = None
+              for m in MODELS:
+                  req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent',
+                        data=json.dumps(body).encode(), headers={'x-goog-api-key': KEY, 'content-type': 'application/json'})
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          res = json.load(r)
+                      txt = ''.join(p.get('text', '') for p in res['candidates'][0]['content'].get('parts', []))
+                      return json.loads(txt[txt.index('['):txt.rindex(']') + 1]), m
+                  except urllib.error.HTTPError as e:
+                      last = f'{m}: HTTP {e.code} {e.read()[:200]}'; print('  cuba model lain ->', last)
+                      if e.code not in (404, 429, 400, 503): break
+              raise RuntimeError(last or 'tiada model berjaya')
+          todo = [e for e in evs if now < e['t'] < now + 7 * D and
+                  (not old.get(e['id'], {}).get('review') or now - old[e['id']]['review'].get('at', 0) > REVIEW_EVERY
+                   or old[e['id']]['review'].get('fc') != e.get('forecast'))]
+          reviews = {}
+          if todo and KEY:
+              yt = (yield_fx(now) or {}).get('txt', 'tiada data yield')
+              week = '; '.join(f"{x['title']} ({x['date'][:10]}, F {x.get('forecast') or '-'}, P {x.get('previous') or '-'})" for x in evs)
+              parts = [f'US Treasury yields: {yt}', f"This week's USD high-impact events: {week}", '']
+              for k, e in enumerate(todo):
+                  lines = [f"EVENT {k}: {e['title']} | {e['date']} | forecast {e.get('forecast') or '-'} | previous {e.get('previous') or '-'} | "
+                           + ('lower is better for USD' if INV.search(e['title']) else 'higher is better for USD')]
+                  for w, c, a in heads(e, now, 72)[:15]:
+                      lines.append(f"  - {'[OFF] ' if a.get('off') else ''}{a.get('t', '')[:160]} (usd {a.get('usd', 0):+.1f}, gold {a.get('gold', 0):+.1f})")
+                  if len(lines) == 1: lines.append('  - (no related headlines)')
+                  parts += lines + ['']
+              try:
+                  arr, used = gemini('\n'.join(parts))
+                  for o in arr:
+                      k = int(o.get('k', -1))
+                      if 0 <= k < len(todo):
+                          e = todo[k]
+                          reviews[e['id']] = {'surprise': clamp(o.get('surprise')), 'gold': clamp(o.get('gold')), 'conf': clamp(o.get('conf'), 0.0),
+                                              'why': str(o.get('why', ''))[:240], 'at': int(now), 'fc': e.get('forecast'), 'model': used}
+                  print('AI review OK:', len(reviews), 'event (model', used + ')')
+              except Exception as ex:
+                  print('AI review GAGAL:', ex)
+          elif todo:
+              print('Tiada GEMINI_API_KEY, AI review dilangkau')
+          else:
+              print('Tiada event perlu review sekarang')
+          # ---------- kira faktor & sejarah setiap jam ----------
+          out = {}
+          for e in evs:
+              ref = min(now, e['t']); prev = old.get(e['id'], {})
+              rv = reviews.get(e['id']) or prev.get('review')
+              fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'ai': None}
+              if rv:
+                  v = clamp((rv['surprise'] - rv['gold']) / 2) * rv['conf']
+                  fx['ai'] = {'v': v, 'txt': f"AI review (yakin {round(rv['conf'] * 100)}%): {rv['why']}"}
+              if e['t'] > now or not prev.get('fx'):
+                  fx = {k: v for k, v in fx.items() if v}
+              else:
+                  fx = prev['fx']                      # event dah lepas: bekukan faktor terakhir sebelum keluar
+              gp, d = gold_of(fx)
+              hist = prev.get('hist', [])
+              if e['t'] > now:
+                  hist = (hist + [[int(now), gp, d]])[-240:]
+              out[e['id']] = {'title': e['title'], 'date': e['date'], 'fx': fx, 'review': rv, 'gp': gp, 'd': d, 'hist': hist}
+          json.dump({'updated': int(now), 'weights': W, 'events': out}, open('data/signals.json', 'w'), ensure_ascii=False)
+          print('signals.json:', len(out), 'event USD High')
+          for v in out.values():
+              print(f"  {v['date'][:16]}  {v['title'][:40]:40}  gold {v['gp']}% {'BULL' if v['d'] > 0 else 'BEAR' if v['d'] < 0 else 'UNCERTAIN'}")
           PY
 
       - name: Simpan ke repo
