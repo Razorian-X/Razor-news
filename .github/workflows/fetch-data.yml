@@ -12,28 +12,53 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Download kalendar & RSS
+      - name: Download kalendar, RSS, sumber rasmi & yield
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, xml.etree.ElementTree as ET
-          UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'}
+          import csv, io, json, os, time, urllib.request, xml.etree.ElementTree as ET
+          UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36',
+                'Accept': '*/*', 'Accept-Language': 'en-US,en;q=0.9'}
           os.makedirs('data', exist_ok=True)
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                  return r.read()
           jobs = [
+              # kalendar & berita portal
               ('https://nfs.faireconomy.media/ff_calendar_thisweek.json', 'data/calendar.json', 'json'),
               ('https://news.google.com/rss/search?q=%22federal+reserve%22+OR+%22us+dollar%22+OR+%22gold+price%22+when:2d&hl=en-US&gl=US&ceid=US:en', 'data/gnews.xml', 'xml'),
               ('https://www.investing.com/rss/news_1.rss', 'data/investing.xml', 'xml'),
+              # sumber rasmi kerajaan AS
+              ('https://www.federalreserve.gov/feeds/press_monetary.xml', 'data/fed_monetary.xml', 'xml'),
+              ('https://www.federalreserve.gov/feeds/speeches_and_testimony.xml', 'data/fed_speeches.xml', 'xml'),
+              ('https://www.bls.gov/feed/bls_latest.rss', 'data/bls.xml', 'xml'),
+              ('https://apps.bea.gov/rss/rss.xml', 'data/bea.xml', 'xml'),
           ]
           for url, path, kind in jobs:
               try:
-                  with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-                      body = r.read()
+                  body = get(url)
                   json.loads(body) if kind == 'json' else ET.fromstring(body)
                   open(path, 'wb').write(body)
                   print('OK   ', url, len(body), 'bytes')
               except Exception as e:
                   print('GAGAL', url, e)
+          # yield bon AS dari FRED (CSV tanpa key): 2 tahun & 10 tahun
+          try:
+              old = json.load(open('data/yields.json'))
+          except Exception:
+              old = {}
+          out = {'updated': int(time.time())}
+          for sid in ['DGS2', 'DGS10']:
+              try:
+                  rows = list(csv.reader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}').decode())))
+                  ser = [[r[0], float(r[1])] for r in rows[1:] if len(r) > 1 and r[1] not in ('', '.')]
+                  out[sid] = ser[-60:]
+                  print('OK    FRED', sid, ser[-1])
+              except Exception as e:
+                  out[sid] = old.get(sid, [])
+                  print('GAGAL FRED', sid, e)
+          json.dump(out, open('data/yields.json', 'w'))
           PY
 
       - name: Analisis headline dengan Gemini
@@ -53,21 +78,46 @@ jobs:
               db = {'items': {}}
           items = db.setdefault('items', {})
           now = time.time()
+          import re
+          from datetime import datetime
+          def ln(el): return el.tag.rsplit('}', 1)[-1]
+          def child(el, *names):
+              for c in el:
+                  if ln(c) in names: return c
+              return None
+          def text(el, *names):
+              c = child(el, *names)
+              return (c.text or '').strip() if c is not None and c.text else ''
+          def when(el):
+              for n in ('pubDate', 'published', 'updated', 'date'):
+                  v = text(el, n)
+                  if not v: continue
+                  try: return parsedate_to_datetime(v).timestamp()
+                  except Exception: pass
+                  try: return datetime.fromisoformat(v.replace('Z', '+00:00')).timestamp()
+                  except Exception: pass
+              return now
+          # sumber rasmi dahulu (diutamakan), kemudian portal
+          FILES = [('data/fed_monetary.xml', 1), ('data/fed_speeches.xml', 1), ('data/bls.xml', 1), ('data/bea.xml', 1),
+                   ('data/gnews.xml', 0), ('data/investing.xml', 0)]
           new, seen = [], set()
-          for f in ['data/gnews.xml', 'data/investing.xml']:
+          for f, off in FILES:
               try:
                   root = ET.parse(f).getroot()
               except Exception as e:
                   print('skip', f, e); continue
-              for it in root.iter('item'):
-                  t = (it.findtext('title') or '').strip()
-                  l = (it.findtext('link') or '').strip()
+              maxage = 10 * 86400 if off else 4 * 86400   # kenyataan rasmi kekal relevan lebih lama
+              for it in root.iter():
+                  if ln(it) not in ('item', 'entry'): continue
+                  t = re.sub(r'\s+', ' ', text(it, 'title'))
+                  lk = child(it, 'link')
+                  l = ((lk.text or '').strip() or lk.get('href', '')) if lk is not None else ''
                   if not t: continue
-                  try: ts = parsedate_to_datetime(it.findtext('pubDate')).timestamp()
-                  except Exception: ts = now
                   hid = l or t
-                  if now - ts > 4 * 86400 or hid in items or hid in seen: continue
-                  seen.add(hid); new.append((hid, t))
+                  if now - when(it) > maxage or hid in items or hid in seen: continue
+                  desc = re.sub(r'<[^>]+>|\s+', ' ', text(it, 'description', 'summary', 'content')).strip()
+                  prompt = f'[OFFICIAL] {t} :: {desc[:300]}' if off and desc else (f'[OFFICIAL] {t}' if off else t)
+                  seen.add(hid); new.append((hid, t, prompt, off))
           new = new[:120]
           print('Headline baru:', len(new))
           SYS = ("You are a forex news analyst. For each numbered headline, judge its likely short-term impact "
@@ -78,13 +128,15 @@ jobs:
                  "yields or gold prices (e.g. local jewellery demand, company news, lawsuits, price predictions with no "
                  "catalyst). A report of a past price move with no cause given is a weak signal: keep |usd| and |gold| "
                  "at or below 0.3. Hawkish Fed, strong US data or higher yields usually mean USD up and gold down. "
-                 "Weak US data or dovish Fed usually mean USD down and gold up.")
+                 "Weak US data or dovish Fed usually mean USD down and gold up. Items marked [OFFICIAL] come directly "
+                 "from the Federal Reserve, BLS or BEA and may include a summary after '::' - judge the actual content "
+                 "(e.g. hawkish/dovish tone of a Fed speech, data beat/miss); routine administrative notices get rel=0.")
           clamp = lambda v, a=-1.0: max(a, min(1.0, float(v or 0)))
           used = None
           def ask(batch):
               global used
               body = {'system_instruction': {'parts': [{'text': SYS}]},
-                      'contents': [{'role': 'user', 'parts': [{'text': '\n'.join(f'{i}. {t}' for i, (_, t) in enumerate(batch))}]}],
+                      'contents': [{'role': 'user', 'parts': [{'text': '\n'.join(f'{i}. {p}' for i, (_, _, p, _) in enumerate(batch))}]}],
                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}
               last = None
               for m in ([used] if used else MODELS):
@@ -112,16 +164,16 @@ jobs:
                       for o in ask(batch):
                           i = int(o.get('i', -1))
                           if 0 <= i < len(batch):
-                              hid, t = batch[i]
+                              hid, t, _, off = batch[i]
                               items[hid] = {'t': t, 'rel': clamp(o.get('rel'), 0.0), 'usd': clamp(o.get('usd')),
-                                            'gold': clamp(o.get('gold')), 'why': str(o.get('why', ''))[:120], 'at': int(now)}
+                                            'gold': clamp(o.get('gold')), 'why': str(o.get('why', ''))[:120], 'at': int(now), 'off': off}
                               n += 1
                       print('AI OK   batch', k // 40 + 1, ':', n, 'headline (model', used + ')')
                   except Exception as e:
                       print('AI GAGAL batch', k // 40 + 1, ':', e)
                       used = None
                   time.sleep(5)  # elak had permintaan seminit tier percuma
-          for hid in [h for h, v in items.items() if now - v.get('at', now) > 5 * 86400]:
+          for hid in [h for h, v in items.items() if now - v.get('at', now) > 12 * 86400]:
               del items[hid]
           db['updated'] = int(now); db['model'] = used or db.get('model', '')
           json.dump(db, open(PATH, 'w'), ensure_ascii=False)
