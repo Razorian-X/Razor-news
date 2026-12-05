@@ -98,6 +98,7 @@ jobs:
       - name: Analisis headline dengan Gemini
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python3 - <<'PY'
           import json, os, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
@@ -105,6 +106,27 @@ jobs:
           KEY = os.environ.get('GEMINI_API_KEY', '')
           # dicuba ikut urutan: jika model tiada (404) atau had habis (429), cuba yang seterusnya
           MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash']
+          OAI_KEY = os.environ.get('OPENAI_API_KEY', '')
+          OAI_MODELS = ['gpt-6-luna', 'gpt-5.6-luna', 'gpt-5.4-mini', 'gpt-4o-mini']
+          def openai_call(sys_txt, user_txt):
+              # OpenAI Chat Completions; cuba model ikut urutan jika tiada (404) / had (429)
+              body = {'messages': [{'role': 'system', 'content': sys_txt + ' Wrap the array in a JSON object: {"items": [...]}.'},
+                                   {'role': 'user', 'content': user_txt}],
+                      'response_format': {'type': 'json_object'}}
+              last = None
+              for m in OAI_MODELS:
+                  body['model'] = m
+                  req = urllib.request.Request('https://api.openai.com/v1/chat/completions', data=json.dumps(body).encode(),
+                        headers={'Authorization': 'Bearer ' + OAI_KEY, 'content-type': 'application/json'})
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          res = json.load(r)
+                      txt = res['choices'][0]['message']['content'] or ''
+                      return json.loads(txt[txt.index('['):txt.rindex(']') + 1]), 'openai:' + m
+                  except urllib.error.HTTPError as e:
+                      last = f'{m}: HTTP {e.code} {e.read()[:200]}'; print('  cuba model lain ->', last)
+                      if e.code not in (404, 429, 400, 503): break
+              raise RuntimeError(last or 'tiada model OpenAI berjaya')
           PATH = 'data/sentiment.json'
           try:
               db = json.load(open(PATH))
@@ -170,6 +192,9 @@ jobs:
           used = None
           def ask(batch):
               global used
+              if OAI_KEY:   # OpenAI diutamakan jika secret OPENAI_API_KEY wujud
+                  arr, used = openai_call(SYS, '\n'.join(f'{i}. {p}' for i, (_, _, p, _, _) in enumerate(batch)))
+                  return arr
               body = {'system_instruction': {'parts': [{'text': SYS}]},
                       'contents': [{'role': 'user', 'parts': [{'text': '\n'.join(f'{i}. {p}' for i, (_, _, p, _, _) in enumerate(batch))}]}],
                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}
@@ -189,8 +214,9 @@ jobs:
                       print('  cuba model lain ->', last)
                       if e.code not in (404, 429, 400, 503): break
               raise RuntimeError(last or 'tiada model berjaya')
-          if not KEY:
-              print('Tiada secret GEMINI_API_KEY, analisis AI dilangkau')
+          print('Penyedia AI:', 'OpenAI' if OAI_KEY else ('Gemini' if KEY else 'tiada'))
+          if not KEY and not OAI_KEY:
+              print('Tiada secret OPENAI_API_KEY / GEMINI_API_KEY, analisis AI dilangkau')
           else:
               for k in range(0, len(new), 40):
                   batch = new[k:k + 40]
@@ -218,12 +244,34 @@ jobs:
       - name: Kira signal & AI review event
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python3 - <<'PY'
           import json, math, os, re, time, urllib.request, urllib.error
           from datetime import datetime, timezone
           KEY = os.environ.get('GEMINI_API_KEY', '')
           MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash']
+          OAI_KEY = os.environ.get('OPENAI_API_KEY', '')
+          OAI_MODELS = ['gpt-6-luna', 'gpt-5.6-luna', 'gpt-5.4-mini', 'gpt-4o-mini']
+          def openai_call(sys_txt, user_txt):
+              # OpenAI Chat Completions; cuba model ikut urutan jika tiada (404) / had (429)
+              body = {'messages': [{'role': 'system', 'content': sys_txt + ' Wrap the array in a JSON object: {"items": [...]}.'},
+                                   {'role': 'user', 'content': user_txt}],
+                      'response_format': {'type': 'json_object'}}
+              last = None
+              for m in OAI_MODELS:
+                  body['model'] = m
+                  req = urllib.request.Request('https://api.openai.com/v1/chat/completions', data=json.dumps(body).encode(),
+                        headers={'Authorization': 'Bearer ' + OAI_KEY, 'content-type': 'application/json'})
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          res = json.load(r)
+                      txt = res['choices'][0]['message']['content'] or ''
+                      return json.loads(txt[txt.index('['):txt.rindex(']') + 1]), 'openai:' + m
+                  except urllib.error.HTTPError as e:
+                      last = f'{m}: HTTP {e.code} {e.read()[:200]}'; print('  cuba model lain ->', last)
+                      if e.code not in (404, 429, 400, 503): break
+              raise RuntimeError(last or 'tiada model OpenAI berjaya')
           REVIEW_EVERY = 3 * 3600          # AI review setiap event: setiap 3 jam
           W = {'trend': 15, 'news': 30, 'yield': 20, 'ai': 35}   # pemberat robot (tanpa actual & bias manual)
           now = time.time(); H = 3600; D = 86400
@@ -311,6 +359,7 @@ jobs:
                  "'lower is better' indicators, more hawkish than expected for Fed events), \"gold\": -1..1 (positive = gold up), "
                  "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words}.")
           def gemini(prompt):
+              if OAI_KEY: return openai_call(SYS, prompt)   # OpenAI diutamakan jika ada
               body = {'system_instruction': {'parts': [{'text': SYS}]},
                       'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}
@@ -331,7 +380,7 @@ jobs:
                   (not old.get(e['id'], {}).get('review') or now - old[e['id']]['review'].get('at', 0) > REVIEW_EVERY
                    or old[e['id']]['review'].get('fc') != e.get('forecast'))]
           reviews = {}
-          if todo and KEY:
+          if todo and (KEY or OAI_KEY):
               yt = (yield_fx(now) or {}).get('txt', 'tiada data yield')
               week = '; '.join(f"{x['title']} ({x['date'][:10]}, F {x.get('forecast') or '-'}, P {x.get('previous') or '-'})" for x in evs)
               parts = [f'US Treasury yields: {yt}', f"This week's USD high-impact events: {week}", '']
@@ -354,7 +403,7 @@ jobs:
               except Exception as ex:
                   print('AI review GAGAL:', ex)
           elif todo:
-              print('Tiada GEMINI_API_KEY, AI review dilangkau')
+              print('Tiada OPENAI_API_KEY / GEMINI_API_KEY, AI review dilangkau')
           else:
               print('Tiada event perlu review sekarang')
           # ---------- kira faktor & sejarah setiap jam ----------
