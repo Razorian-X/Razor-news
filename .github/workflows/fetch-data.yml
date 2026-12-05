@@ -2,7 +2,7 @@ name: Fetch news data
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '7 * * * *'   # setiap jam, minit ke-7 (UTC)
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,98 @@ jobs:
                   print('OK   ', url, len(body), 'bytes')
               except Exception as e:
                   print('GAGAL', url, e)
+          PY
+
+      - name: Analisis headline dengan Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
+          from email.utils import parsedate_to_datetime
+          KEY = os.environ.get('GEMINI_API_KEY', '')
+          # dicuba ikut urutan: jika model tiada (404) atau had habis (429), cuba yang seterusnya
+          MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash']
+          PATH = 'data/sentiment.json'
+          try:
+              db = json.load(open(PATH))
+          except Exception:
+              db = {'items': {}}
+          items = db.setdefault('items', {})
+          now = time.time()
+          new, seen = [], set()
+          for f in ['data/gnews.xml', 'data/investing.xml']:
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception as e:
+                  print('skip', f, e); continue
+              for it in root.iter('item'):
+                  t = (it.findtext('title') or '').strip()
+                  l = (it.findtext('link') or '').strip()
+                  if not t: continue
+                  try: ts = parsedate_to_datetime(it.findtext('pubDate')).timestamp()
+                  except Exception: ts = now
+                  hid = l or t
+                  if now - ts > 4 * 86400 or hid in items or hid in seen: continue
+                  seen.add(hid); new.append((hid, t))
+          new = new[:120]
+          print('Headline baru:', len(new))
+          SYS = ("You are a forex news analyst. For each numbered headline, judge its likely short-term impact "
+                 "(hours to 2 days) on the US dollar (USD) and on gold (XAUUSD). Return ONLY a JSON array with one object "
+                 "per headline: {\"i\": index, \"rel\": 0-1 relevance to USD or gold price direction, \"usd\": -1..1 "
+                 "(positive = USD stronger), \"gold\": -1..1 (positive = gold higher), \"why\": reason in Bahasa Melayu, "
+                 "max 12 words}. Rules: rel=0 and usd=gold=0 for headlines not about the USD, US economy, Fed, Treasury "
+                 "yields or gold prices (e.g. local jewellery demand, company news, lawsuits, price predictions with no "
+                 "catalyst). A report of a past price move with no cause given is a weak signal: keep |usd| and |gold| "
+                 "at or below 0.3. Hawkish Fed, strong US data or higher yields usually mean USD up and gold down. "
+                 "Weak US data or dovish Fed usually mean USD down and gold up.")
+          clamp = lambda v, a=-1.0: max(a, min(1.0, float(v or 0)))
+          used = None
+          def ask(batch):
+              global used
+              body = {'system_instruction': {'parts': [{'text': SYS}]},
+                      'contents': [{'role': 'user', 'parts': [{'text': '\n'.join(f'{i}. {t}' for i, (_, t) in enumerate(batch))}]}],
+                      'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}
+              last = None
+              for m in ([used] if used else MODELS):
+                  url = f'https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent'
+                  req = urllib.request.Request(url, data=json.dumps(body).encode(),
+                        headers={'x-goog-api-key': KEY, 'content-type': 'application/json'})
+                  try:
+                      with urllib.request.urlopen(req, timeout=120) as r:
+                          res = json.load(r)
+                      txt = ''.join(p.get('text', '') for p in res['candidates'][0]['content'].get('parts', []))
+                      used = m
+                      return json.loads(txt[txt.index('['):txt.rindex(']') + 1])
+                  except urllib.error.HTTPError as e:
+                      last = f'{m}: HTTP {e.code} {e.read()[:200]}'
+                      print('  cuba model lain ->', last)
+                      if e.code not in (404, 429, 400, 503): break
+              raise RuntimeError(last or 'tiada model berjaya')
+          if not KEY:
+              print('Tiada secret GEMINI_API_KEY, analisis AI dilangkau')
+          else:
+              for k in range(0, len(new), 40):
+                  batch = new[k:k + 40]
+                  try:
+                      n = 0
+                      for o in ask(batch):
+                          i = int(o.get('i', -1))
+                          if 0 <= i < len(batch):
+                              hid, t = batch[i]
+                              items[hid] = {'t': t, 'rel': clamp(o.get('rel'), 0.0), 'usd': clamp(o.get('usd')),
+                                            'gold': clamp(o.get('gold')), 'why': str(o.get('why', ''))[:120], 'at': int(now)}
+                              n += 1
+                      print('AI OK   batch', k // 40 + 1, ':', n, 'headline (model', used + ')')
+                  except Exception as e:
+                      print('AI GAGAL batch', k // 40 + 1, ':', e)
+                      used = None
+                  time.sleep(5)  # elak had permintaan seminit tier percuma
+          for hid in [h for h, v in items.items() if now - v.get('at', now) > 5 * 86400]:
+              del items[hid]
+          db['updated'] = int(now); db['model'] = used or db.get('model', '')
+          json.dump(db, open(PATH, 'w'), ensure_ascii=False)
+          print('Jumlah dalam sentiment.json:', len(items))
           PY
 
       - name: Simpan ke repo
