@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMB409C_L.jpg" length="104336" type="image/jpeg"/>
+      <title>Bitcoin down 13.8% at $41,399</title>
+      <pubDate>2026-12-05 13:18:22</pubDate>
+      <author>Reuters</author>
+      <link>https://www.investing.com/news/forex-news/bitcoin-down-138-at-41399-5068949</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXNPEAB106U_M.jpg" length="32736" type="image/jpeg"/>
       <title>Dollar retreats after US jobs data but gained for sixth straight week</title>
       <pubDate>2026-12-04 22:08:38</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-02 20:42:06</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asia-fx-weakens-with-yen-above-160-dollar-steady-as-rate-hike-bets-persist-5060338</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEDB310U_M.jpg" length="10774" type="image/jpeg"/>
-      <title>Canadian dollar edges higher as oil gains offset broad U.S. dollar strength</title>
-      <pubDate>2026-12-02 13:38:10</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/canadian-dollar-edges-higher-as-oil-gains-offset-broad-us-dollar-strength-5061679</link>
     </item>
   </channel>
 </rss>
