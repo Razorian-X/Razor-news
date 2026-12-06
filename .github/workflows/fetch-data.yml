@@ -37,6 +37,8 @@ jobs:
               ('https://www.federalreserve.gov/feeds/speeches_and_testimony.xml', 'data/fed_speeches.xml', 'xml'),
               ('https://www.bls.gov/feed/bls_latest.rss', 'data/bls.xml', 'xml'),
               ('https://apps.bea.gov/rss/rss.xml', 'data/bea.xml', 'xml'),
+              ('https://www.census.gov/economic-indicators/indicator.xml', 'data/census.xml', 'xml'),
+              ('https://www.atlantafed.org/RSS/GDPNow', 'data/gdpnow.xml', 'xml'),
           ]
           for url, path, kind in jobs:
               try:
@@ -95,6 +97,63 @@ jobs:
                       print('GAGAL FRED', sid, e)
               out[sid] = ser or old.get(sid, [])
           json.dump(out, open('data/yields.json', 'w'))
+
+          # ---------- nowcast rasmi: Cleveland Fed (CPI/PCE) & Atlanta Fed GDPNow ----------
+          import re
+          from html.parser import HTMLParser
+          try:
+              nowcast = json.load(open('data/nowcast.json'))
+          except Exception:
+              nowcast = {}
+          class Tables(HTMLParser):
+              def __init__(s):
+                  super().__init__(); s.tables, s.row, s.cell, s.inc = [], None, None, False
+              def handle_starttag(s, tag, a):
+                  if tag == 'table': s.tables.append([])
+                  elif tag == 'tr' and s.tables: s.row = []
+                  elif tag in ('td', 'th') and s.row is not None: s.cell, s.inc = '', True
+              def handle_endtag(s, tag):
+                  if tag in ('td', 'th') and s.inc: s.row.append(s.cell.strip()); s.inc = False
+                  elif tag == 'tr' and s.row is not None:
+                      if s.row: s.tables[-1].append(s.row)
+                      s.row = None
+              def handle_data(s, d):
+                  if s.inc: s.cell += d
+          MON = {m: i + 1 for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                                                  'September', 'October', 'November', 'December'])}
+          try:
+              p = Tables(); p.feed(get('https://www.clevelandfed.org/indicators-and-data/inflation-nowcasting', timeout=40).decode('utf-8', 'ignore'))
+              found = [t for t in p.tables if t and any('Core CPI' in c for c in t[0])]
+              keys = ['cpi', 'core_cpi', 'pce', 'core_pce']
+              def rows(t):
+                  out_ = {}
+                  for r in t[1:]:
+                      m = re.match(r'(\w+)\s+(\d{4})$', r[0].strip())
+                      if not m or m.group(1) not in MON: continue
+                      vals = {}
+                      for k, v in zip(keys, r[1:5]):
+                          try: vals[k] = float(v)
+                          except Exception: pass
+                      if vals: out_[f'{m.group(2)}-{MON[m.group(1)]:02d}'] = vals
+                  return out_
+              if len(found) >= 2:
+                  nowcast['cleveland'] = {'mom': rows(found[0]), 'yoy': rows(found[1]), 'at': int(time.time())}
+                  print('OK    Cleveland Fed nowcast', list(nowcast['cleveland']['mom'].items())[:1])
+              else:
+                  print('GAGAL Cleveland Fed: jadual tidak dijumpai (susun atur page mungkin berubah)')
+          except Exception as e:
+              print('GAGAL Cleveland Fed', e)
+          try:
+              root = ET.parse('data/gdpnow.xml').getroot()
+              for it in root.iter('item'):
+                  t = (it.findtext('title') or '')
+                  m = re.search(r'(First|Second|Third|Fourth)-Quarter GDP Growth Estimate\s+(-?\d+(?:\.\d+)?)\s*Percent', t, re.I)
+                  if m:
+                      nowcast['gdpnow'] = {'quarter': m.group(1).title(), 'value': float(m.group(2)), 'title': t, 'at': int(time.time())}
+                      print('OK    GDPNow', nowcast['gdpnow']['quarter'], nowcast['gdpnow']['value']); break
+          except Exception as e:
+              print('GAGAL GDPNow', e)
+          json.dump(nowcast, open('data/nowcast.json', 'w'))
           PY
 
       - name: Analisis headline dengan AI
@@ -157,6 +216,7 @@ jobs:
               return now
           # sumber rasmi dahulu (diutamakan), kemudian portal
           FILES = [('data/fed_monetary.xml', 1), ('data/fed_speeches.xml', 1), ('data/bls.xml', 1), ('data/bea.xml', 1),
+                   ('data/census.xml', 1), ('data/gdpnow.xml', 1),
                    ('data/gnews.xml', 0), ('data/investing.xml', 0)]
           new, seen = [], set()
           for f, off in FILES:
@@ -188,7 +248,7 @@ jobs:
                  "catalyst). A report of a past price move with no cause given is a weak signal: keep |usd| and |gold| "
                  "at or below 0.3. Hawkish Fed, strong US data or higher yields usually mean USD up and gold down. "
                  "Weak US data or dovish Fed usually mean USD down and gold up. Items marked [OFFICIAL] come directly "
-                 "from the Federal Reserve, BLS or BEA and may include a summary after '::' - judge the actual content "
+                 "from the Federal Reserve, Atlanta Fed GDPNow, BLS, BEA or Census Bureau and may include a summary after '::' - judge the actual content "
                  "(e.g. hawkish/dovish tone of a Fed speech, data beat/miss); routine administrative notices get rel=0.")
           clamp = lambda v, a=-1.0: max(a, min(1.0, float(v or 0)))
           used = None
@@ -275,7 +335,7 @@ jobs:
                       if e.code not in (404, 429, 400, 503): break
               raise RuntimeError(last or 'tiada model OpenAI berjaya')
           REVIEW_EVERY = 3 * 3600          # AI review setiap event: setiap 3 jam
-          W = {'trend': 15, 'news': 30, 'yield': 20, 'ai': 35}   # pemberat robot (tanpa actual & bias manual)
+          W = {'trend': 15, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30}   # pemberat robot (tanpa actual & bias manual)
           now = time.time(); H = 3600; D = 86400
           def load(p, d):
               try: return json.load(open(p))
@@ -284,6 +344,7 @@ jobs:
           sent = load('data/sentiment.json', {}).get('items', {})
           Y = load('data/yields.json', {})
           old = load('data/signals.json', {}).get('events', {})
+          NC = load('data/nowcast.json', {})
           def num(v):
               m = re.match(r'^[<>~]?\s*(-?\d*\.?\d+)\s*([KMBT%]?)', str(v or '').strip().replace(',', ''), re.I)
               return float(m.group(1)) * {'K': 1e3, 'M': 1e6, 'B': 1e9, 'T': 1e12}.get(m.group(2).upper(), 1) if m else None
@@ -338,6 +399,29 @@ jobs:
               v = math.tanh(bp / 20); f = lambda x: '—' if x is None else f'{x:+.0f}'
               return {'v': v, 'txt': f'5 hari dagangan: 2Y {f(c2)} bp, 10Y {f(c10)} bp → ' +
                       ('yield naik, menyokong USD (tekan gold)' if v > 0.05 else 'yield turun, melemahkan USD (sokong gold)' if v < -0.05 else 'hampir tiada perubahan')}
+          def nowcast_fx(e):
+              # bandingkan nowcast rasmi dengan forecast FF: CPI/PCE (Cleveland Fed) & Advance GDP (Atlanta Fed GDPNow)
+              title, f = e['title'], num(e.get('forecast'))
+              if f is None: return None
+              nc, src, scale = None, '', 0.1
+              cl = NC.get('cleveland') or {}
+              m = re.search(r'\b(core\s+)?(cpi|pce)\b', title, re.I)
+              if m and cl:
+                  key = ('core_' if m.group(1) else '') + m.group(2).lower()
+                  table = 'yoy' if re.search(r'y/y', title, re.I) else 'mom' if re.search(r'm/m', title, re.I) else None
+                  if table:
+                      d = datetime.fromtimestamp(e['t'], timezone.utc); y_, mo = (d.year, d.month - 1) if d.month > 1 else (d.year - 1, 12)
+                      v = (cl.get(table) or {}).get(f'{y_}-{mo:02d}', {}).get(key)   # data bulan sebelum tarikh keluar
+                      if v is not None:
+                          nc, scale = v, (0.15 if table == 'yoy' else 0.08)
+                          src = f"Cleveland Fed nowcast {('Core ' if m.group(1) else '') + m.group(2).upper()} {table.replace('mom', 'm/m').replace('yoy', 'y/y')} {v:.2f}%"
+              if nc is None and re.search(r'advance gdp', title, re.I) and NC.get('gdpnow'):
+                  nc, scale = NC['gdpnow']['value'], 0.8
+                  src = f"Atlanta Fed GDPNow {NC['gdpnow']['value']:.1f}%"
+              if nc is None: return None
+              v = math.tanh((nc - f) / scale) * (-1 if INV.search(title) else 1)
+              return {'v': v, 'nc': nc, 'txt': f"{src} vs forecast {e.get('forecast')} → " +
+                      ('hampir sama' if abs(v) < 0.2 else 'berisiko keluar LEBIH BAIK untuk USD' if v > 0 else 'berisiko keluar LEBIH LEMAH untuk USD')}
           def gold_of(fx):
               ks = [k for k in fx if fx[k]]; tw = sum(W[k] for k in ks)
               if not tw: return 50, 0
@@ -356,7 +440,7 @@ jobs:
                  "whether the actual outcome will surprise in a USD-positive or USD-negative direction versus the forecast, and "
                  "the likely gold (XAUUSD) reaction at release. Use only the information given (headlines already scored by "
                  "another model, official Fed/BLS/BEA items marked [OFF], yields, and the week's other events). If evidence is "
-                 "thin or mixed, give low confidence. Return ONLY a JSON array, one object per event: {\"k\": event index, "
+                 "thin or mixed, give low confidence. An OFFICIAL NOWCAST line (Cleveland Fed inflation nowcast or Atlanta Fed GDPNow) is strong evidence for the surprise direction. Return ONLY a JSON array, one object per event: {\"k\": event index, "
                  "\"surprise\": -1..1 (positive = outcome better for USD than forecast: higher for normal indicators, lower for "
                  "'lower is better' indicators, more hawkish than expected for Fed events), \"gold\": -1..1 (positive = gold up), "
                  "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words}.")
@@ -389,6 +473,8 @@ jobs:
               for k, e in enumerate(todo):
                   lines = [f"EVENT {k}: {e['title']} | {e['date']} | forecast {e.get('forecast') or '-'} | previous {e.get('previous') or '-'} | "
                            + ('lower is better for USD' if INV.search(e['title']) else 'higher is better for USD')]
+                  ncx = nowcast_fx(e)
+                  if ncx: lines.append(f"  OFFICIAL NOWCAST: {ncx['txt']}")
                   for w, c, a in heads(e, now, 72)[:15]:
                       lines.append(f"  - {'[OFF] ' if a.get('off') else ''}{a.get('t', '')[:160]} (usd {a.get('usd', 0):+.1f}, gold {a.get('gold', 0):+.1f})")
                   if len(lines) == 1: lines.append('  - (no related headlines)')
@@ -413,7 +499,7 @@ jobs:
           for e in evs:
               ref = min(now, e['t']); prev = old.get(e['id'], {})
               rv = reviews.get(e['id']) or prev.get('review')
-              fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'ai': None}
+              fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'nowcast': nowcast_fx(e), 'ai': None}
               if rv:
                   v = clamp((rv['surprise'] - rv['gold']) / 2) * rv['conf']
                   fx['ai'] = {'v': v, 'txt': f"AI review (yakin {round(rv['conf'] * 100)}%): {rv['why']}"}
