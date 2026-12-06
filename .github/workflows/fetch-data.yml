@@ -335,7 +335,7 @@ jobs:
                       if e.code not in (404, 429, 400, 503): break
               raise RuntimeError(last or 'tiada model OpenAI berjaya')
           REVIEW_EVERY = 3 * 3600          # AI review setiap event: setiap 3 jam
-          W = {'trend': 15, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30}   # pemberat robot (tanpa actual & bias manual)
+          W = {'trend': 10, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30}   # pemberat robot (tanpa actual & bias manual)
           now = time.time(); H = 3600; D = 86400
           def load(p, d):
               try: return json.load(open(p))
@@ -368,9 +368,12 @@ jobs:
           def trend_fx(e):
               f, p = num(e.get('forecast')), num(e.get('previous'))
               if f is None or p is None: return None
-              v = math.tanh((f - p) / max(abs(p) * 0.05, 1e-9)) * (-1 if INV.search(e['title']) else 1)
+              # data % → beza dalam mata peratus (0.3pp ≈ kuat); data jumlah → beza relatif (15% ≈ kuat)
+              pct = '%' in str(e.get('forecast', '')) + str(e.get('previous', ''))
+              den = 0.3 if pct else max(abs(p) * 0.15, 1e-9)
+              v = math.tanh((f - p) / den) * (-1 if INV.search(e['title']) else 1)
               return {'v': v, 'txt': f"Forecast {e['forecast']} vs previous {e['previous']}: " +
-                      ('hampir sama' if abs(v) < 0.05 else 'consensus jangka data lebih baik untuk USD' if v > 0 else 'consensus jangka data lebih lemah untuk USD')}
+                      ('hampir sama' if abs(v) < 0.15 else 'consensus jangka data lebih baik untuk USD' if v > 0 else 'consensus jangka data lebih lemah untuk USD')}
           def heads(e, ref, hours):
               c, out = cat(e['title']), []
               for a in sent.values():
