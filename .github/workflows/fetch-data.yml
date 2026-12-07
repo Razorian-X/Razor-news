@@ -499,6 +499,11 @@ jobs:
               if e.get('country') != 'USD' or e.get('impact') != 'High' or t is None: continue
               if t < now - 3 * D or t > now + 10 * D: continue
               e = dict(e); e['id'] = f"USD|{e['title']}|{e['date']}"; e['t'] = t; evs.append(e)
+          # kumpulan news serentak: dalam 45 minit dari news pertama (cth. FOMC 03:00 + sidang media 03:30)
+          evs.sort(key=lambda x: x['t']); g0 = None
+          for e in evs:
+              if g0 is None or e['t'] - g0 > 45 * 60: g0 = e['t']
+              e['grp'] = g0
           # ---------- AI review (event akan datang dalam 7 hari) ----------
           SYS = ("You are a macro and forex analyst forecasting US economic releases and Fed events. For each EVENT, estimate "
                  "whether the actual outcome will surprise in a USD-positive or USD-negative direction versus the forecast, and "
@@ -507,7 +512,13 @@ jobs:
                  "thin or mixed, give low confidence. An OFFICIAL NOWCAST line (Cleveland Fed inflation nowcast or Atlanta Fed GDPNow) is strong evidence for the surprise direction. Return ONLY a JSON array, one object per event: {\"k\": event index, "
                  "\"surprise\": -1..1 (positive = outcome better for USD than forecast: higher for normal indicators, lower for "
                  "'lower is better' indicators, more hawkish than expected for Fed events), \"gold\": -1..1 (positive = gold up), "
-                 "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words}.")
+                 "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words, "
+                 "\"spike\": -1..1 likely gold move in the first 1-5 minutes (algorithmic knee-jerk to the headline numbers), "
+                 "\"settle\": -1..1 likely gold direction 30-60 minutes after release once the market digests the full picture, "
+                 "\"rev\": 0..1 probability that the initial spike reverses (e.g. already priced in, mixed data, hawkish/dovish press conference, "
+                 "sell-the-news), \"rnote\": if rev >= 0.5, short reason in Bahasa Melayu (max 20 words), else empty}. "
+                 "Events released at the same time (or FOMC statement + press conference) move gold together: judge spike/settle/rev "
+                 "for the COMBINED release and give the same spike/settle/rev to every event in that group.")
           def gemini(prompt, sys_txt=None):
               sys_txt = sys_txt or SYS
               if OAI_KEY: return openai_call(sys_txt, prompt)   # OpenAI diutamakan jika ada
@@ -706,16 +717,19 @@ jobs:
           print('reactions.json:', len(RCT), 'reaksi')
           FORCE = os.environ.get('FORCE_EVENT', '').strip()
           if FORCE: print('Review manual:', FORCE)
-          todo = [e for e in evs if e['id'] == FORCE and e['t'] > now] if FORCE else [e for e in evs if now < e['t'] < now + 7 * D and
+          fg = next((e['grp'] for e in evs if e['id'] == FORCE), None)
+          todo = [e for e in evs if e['grp'] == fg and e['t'] > now] if FORCE else [e for e in evs if now < e['t'] < now + 7 * D and
                   (not old.get(e['id'], {}).get('review') or now - old[e['id']]['review'].get('at', 0) > review_every(e['t'])
                    or old[e['id']]['review'].get('fc') != e.get('forecast'))]
+          tg = {e['grp'] for e in todo}                    # review satu kumpulan serentak sekaligus supaya konsisten
+          todo = [e for e in evs if e['grp'] in tg and e['t'] > now]
           reviews = {}
           if todo and (KEY or OAI_KEY):
               yt = (yield_fx(now) or {}).get('txt', 'tiada data yield')
-              week = '; '.join(f"{x['title']} ({x['date'][:10]}, F {x.get('forecast') or '-'}, P {x.get('previous') or '-'}" + (f", ACTUAL {ACT[x['id']]['actual']}" if x['id'] in ACT else '') + ')' for x in evs)
+              week = '; '.join(f"{x['title']} ({x['date'][:16]}, F {x.get('forecast') or '-'}, P {x.get('previous') or '-'}" + (f", ACTUAL {ACT[x['id']]['actual']}" if x['id'] in ACT else '') + ')' for x in evs)
               parts = [f'US Treasury yields: {yt}', f"This week's USD high-impact events: {week}", '']
               for k, e in enumerate(todo):
-                  lines = [f"EVENT {k}: {e['title']} | {e['date']} | forecast {e.get('forecast') or '-'} | previous {e.get('previous') or '-'} | "
+                  lines = [f"EVENT {k}: {e['title']} | {e['date']} | released together with: {', '.join(x['title'] for x in evs if x['grp'] == e['grp'] and x['id'] != e['id']) or 'none'} | forecast {e.get('forecast') or '-'} | previous {e.get('previous') or '-'} | "
                            + ('lower is better for USD' if INV.search(e['title']) else 'higher is better for USD')]
                   ncx = nowcast_fx(e)
                   if ncx: lines.append(f"  OFFICIAL NOWCAST: {ncx['txt']}")
@@ -731,6 +745,9 @@ jobs:
                           e = todo[k]
                           reviews[e['id']] = {'surprise': clamp(o.get('surprise')), 'gold': clamp(o.get('gold')), 'conf': clamp(o.get('conf'), 0.0),
                                               'why': str(o.get('why', ''))[:240], 'at': int(now), 'fc': e.get('forecast'), 'model': used}
+                          if o.get('spike') is not None:
+                              reviews[e['id']].update({'spike': clamp(o.get('spike')), 'settle': clamp(o.get('settle', o.get('gold'))),
+                                                       'rev': clamp(o.get('rev'), 0.0), 'rnote': str(o.get('rnote') or '')[:160]})
                   print('AI review OK:', len(reviews), 'event (model', used + ')')
               except Exception as ex:
                   print('AI review GAGAL:', ex)
@@ -764,7 +781,7 @@ jobs:
               if e['t'] > now: continue
               o, a, r = out[e['id']], ACT.get(e['id'], {}), RCT.get(e['id'], {})
               rec = HEV.get(e['id'], {})
-              rec.update({'title': e['title'], 'date': e['date'], 'forecast': e.get('forecast'), 'previous': e.get('previous'),
+              rec.update({'title': e['title'], 'date': e['date'], 'grp': int(e['grp']), 'forecast': e.get('forecast'), 'previous': e.get('previous'),
                           'fx': {k: round(v['v'], 4) for k, v in o['fx'].items() if v and v.get('v') is not None},
                           'gp': o['gp'], 'd': o['d']})
               if a.get('actual') not in (None, ''): rec.update({'actual': a['actual'], 'act_src': a.get('src')})
