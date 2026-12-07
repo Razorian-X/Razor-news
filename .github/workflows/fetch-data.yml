@@ -250,6 +250,25 @@ jobs:
                   seen.add(hid); new.append((hid, t, prompt, off, int(pts)))
           new = new[:120]
           print('Headline baru:', len(new))
+          # teks penuh ucapan/kenyataan Fed (nada sebenar biasanya hanya jelas dalam teks penuh)
+          def fed_text(url):
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36'})
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  html = r.read().decode('utf-8', 'ignore')
+              html = re.sub(r'(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>', ' ', html)
+              paras = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', p)).strip() for p in re.findall(r'(?is)<p[^>]*>(.*?)</p>', html)]
+              paras = [p for p in paras if len(p) > 60 and 'cookie' not in p.lower()]
+              return ' '.join(paras)
+          nfull = 0
+          for idx, (hid, t, prompt, off, pts) in enumerate(new):
+              if off and hid.startswith('https://www.federalreserve.gov') and nfull < 6:
+                  try:
+                      txt = fed_text(hid)
+                      if len(txt) > 200:
+                          new[idx] = (hid, t, f'[OFFICIAL FULL TEXT] {t} :: {txt[:3000]}', off, pts); nfull += 1
+                  except Exception as e:
+                      print('  teks penuh gagal:', hid, e)
+          if nfull: print('Teks penuh Fed dibaca:', nfull)
           SYS = ("You are a forex news analyst. For each numbered headline, judge its likely short-term impact "
                  "(hours to 2 days) on the US dollar (USD) and on gold (XAUUSD). Return ONLY a JSON array with one object "
                  "per headline: {\"i\": index, \"rel\": 0-1 relevance to USD or gold price direction, \"usd\": -1..1 "
@@ -259,7 +278,7 @@ jobs:
                  "catalyst). A report of a past price move with no cause given is a weak signal: keep |usd| and |gold| "
                  "at or below 0.3. Hawkish Fed, strong US data or higher yields usually mean USD up and gold down. "
                  "Weak US data or dovish Fed usually mean USD down and gold up. Items marked [OFFICIAL] come directly "
-                 "from the Federal Reserve, Atlanta Fed GDPNow, BLS, BEA or Census Bureau and may include a summary after '::' - judge the actual content "
+                 "from the Federal Reserve, Atlanta Fed GDPNow, BLS, BEA or Census Bureau and may include a summary or the opening of the full text after '::' - judge the actual content "
                  "(e.g. hawkish/dovish tone of a Fed speech, data beat/miss); routine administrative notices get rel=0.")
           clamp = lambda v, a=-1.0: max(a, min(1.0, float(v or 0)))
           used = None
@@ -291,8 +310,10 @@ jobs:
           if not KEY and not OAI_KEY:
               print('Tiada secret OPENAI_API_KEY / GEMINI_API_KEY, analisis AI dilangkau')
           else:
-              for k in range(0, len(new), 40):
-                  batch = new[k:k + 40]
+              longs = [x for x in new if x[2].startswith('[OFFICIAL FULL TEXT]')]
+              shorts = [x for x in new if not x[2].startswith('[OFFICIAL FULL TEXT]')]
+              batches = [longs[i:i + 4] for i in range(0, len(longs), 4)] + [shorts[i:i + 40] for i in range(0, len(shorts), 40)]
+              for k, batch in enumerate(batches):
                   try:
                       n = 0
                       for o in ask(batch):
@@ -302,9 +323,9 @@ jobs:
                               items[hid] = {'t': t, 'rel': clamp(o.get('rel'), 0.0), 'usd': clamp(o.get('usd')),
                                             'gold': clamp(o.get('gold')), 'why': str(o.get('why', ''))[:120], 'at': int(now), 'off': off, 'ts': pts}
                               n += 1
-                      print('AI OK   batch', k // 40 + 1, ':', n, 'headline (model', used + ')')
+                      print('AI OK   batch', k + 1, ':', n, 'item (model', used + ')')
                   except Exception as e:
-                      print('AI GAGAL batch', k // 40 + 1, ':', e)
+                      print('AI GAGAL batch', k + 1, ':', e)
                       used = None
                   time.sleep(5)  # elak had permintaan seminit tier percuma
           for hid in [h for h, v in items.items() if now - v.get('at', now) > 12 * 86400]:
@@ -321,8 +342,9 @@ jobs:
           FORCE_EVENT: ${{ inputs.event_id }}
         run: |
           python3 - <<'PY'
-          import json, math, os, re, time, urllib.request, urllib.error
+          import json, math, os, re, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
           from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
           KEY = os.environ.get('GEMINI_API_KEY', '')
           MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash']
           OAI_KEY = os.environ.get('OPENAI_API_KEY', '')
@@ -352,7 +374,7 @@ jobs:
               if left <= 6 * 3600:  return 1 * 3600 - 300    # < 6 jam: setiap jam
               if left <= 24 * 3600: return 3 * 3600 - 300    # 6-24 jam: setiap 3 jam
               return 6 * 3600 - 300                          # > 24 jam: setiap 6 jam
-          W = {'trend': 10, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30}   # pemberat robot (tanpa actual & bias manual)
+          W = {'trend': 10, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30, 'surprise': 40}   # pemberat robot (tanpa actual & bias manual)
           now = time.time(); H = 3600; D = 86400
           def load(p, d):
               try: return json.load(open(p))
@@ -464,9 +486,10 @@ jobs:
                  "\"surprise\": -1..1 (positive = outcome better for USD than forecast: higher for normal indicators, lower for "
                  "'lower is better' indicators, more hawkish than expected for Fed events), \"gold\": -1..1 (positive = gold up), "
                  "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words}.")
-          def gemini(prompt):
-              if OAI_KEY: return openai_call(SYS, prompt)   # OpenAI diutamakan jika ada
-              body = {'system_instruction': {'parts': [{'text': SYS}]},
+          def gemini(prompt, sys_txt=None):
+              sys_txt = sys_txt or SYS
+              if OAI_KEY: return openai_call(sys_txt, prompt)   # OpenAI diutamakan jika ada
+              body = {'system_instruction': {'parts': [{'text': sys_txt}]},
                       'contents': [{'role': 'user', 'parts': [{'text': prompt}]}],
                       'generationConfig': {'responseMimeType': 'application/json', 'temperature': 0.2}}
               last = None
@@ -482,6 +505,138 @@ jobs:
                       last = f'{m}: HTTP {e.code} {e.read()[:200]}'; print('  cuba model lain ->', last)
                       if e.code not in (404, 429, 400, 503): break
               raise RuntimeError(last or 'tiada model berjaya')
+          # ================= ACTUAL AUTOMATIK =================
+          # 1) keluaran rasmi BEA/Census (dipercayai)  2) AI dari headline, dengan petikan yang disahkan robot
+          AJ = load('data/actuals.json', {'items': {}}); ACT = AJ.setdefault('items', {})
+          def fmt_like(val, ref):
+              m = re.match(r'^[<>~]?\s*-?\d*\.?(\d*)\s*([KMBT%]?)', str(ref or '').strip().replace(',', ''), re.I)
+              dec, suf = (len(m.group(1)), m.group(2).upper()) if m else (1, '')
+              if suf == '%': return f'{val:.{dec}f}%'
+              if suf in 'KMBT' and suf: return f"{val / {'K': 1e3, 'M': 1e6, 'B': 1e9, 'T': 1e12}[suf]:.{dec}f}{suf}"
+              return f'{val:.{dec}f}'
+          def items_of(path):
+              res = []
+              try: root = ET.parse(path).getroot()
+              except Exception: return res
+              for it in root.iter('item'):
+                  try: ts = parsedate_to_datetime(it.findtext('pubDate')).timestamp()
+                  except Exception: ts = None
+                  d = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', it.findtext('description') or ''))
+                  res.append({'t': (it.findtext('title') or '').strip(), 'd': d, 'ts': ts, 'guid': (it.findtext('guid') or '').strip()})
+              return res
+          def signed(m, neg_words=('decrease', 'decreased')):
+              return -float(m.group(2)) if m.group(1).lower() in neg_words else float(m.group(2))
+          def official_actual(e):
+              title, near = e['title'], (lambda ts: ts is not None and e['t'] - 2 * H <= ts <= e['t'] + 36 * H)
+              if re.search(r'\bGDP q/q\b', title, re.I):
+                  for it in items_of('data/bea.xml'):
+                      if near(it['ts']) and 'gross domestic product' in (it['t'] + it['d']).lower():
+                          m = re.search(r'real gross domestic product \(GDP\) (increased|decreased) at an annual rate of (\d+(?:\.\d+)?) percent', it['d'], re.I)
+                          if m: return signed(m), 'BEA'
+              if re.search(r'PCE Price Index m/m', title, re.I):
+                  core = bool(re.search(r'\bcore\b', title, re.I))
+                  for it in items_of('data/bea.xml'):
+                      if not near(it['ts']): continue
+                      txt = it['d']
+                      if core:
+                          m = re.search(r'excluding food and energy, the PCE price index (increased|decreased) (\d+(?:\.\d+)?) percent', txt, re.I)
+                          if m: return signed(m), 'BEA'
+                      else:
+                          for m in re.finditer(r'PCE price index (increased|decreased) (\d+(?:\.\d+)?) percent', txt, re.I):
+                              if 'excluding food and energy' not in txt[max(0, m.start() - 40):m.start()].lower(): return signed(m), 'BEA'
+              census = [(r'^Retail Sales m/m', 'retail_sales', r'(increase|decrease) of (\d+(?:\.\d+)?)\s*\**\s*percent'),
+                        (r'^Durable Goods Orders m/m', 'durable_goods', r'(increased|decreased) \$[\d.,]+ billion or (\d+(?:\.\d+)?)\s*\**\s*percent')]
+              for tpat, guid, vpat in census:
+                  if re.search(tpat, title, re.I):
+                      for it in items_of('data/census.xml'):
+                          if it['guid'] == guid and near(it['ts']):
+                              m = re.search(vpat, it['d'], re.I)
+                              if m: return signed(m, ('decrease', 'decreased')), 'Census'
+              return None
+          KW = [(r'non-?farm|payroll', r'payroll|jobs|non-?farm|employment'), (r'unemployment rate', r'unemployment'),
+                (r'average hourly earnings', r'earnings|wage'), (r'\bcpi\b', r'\bcpi\b|consumer price|inflation'),
+                (r'\bppi\b', r'\bppi\b|producer price'), (r'claims', r'claims'), (r'federal funds|rate decision', r'\bfed\b|rate|fomc'),
+                (r'retail sales', r'retail'), (r'\bgdp\b', r'\bgdp\b|economy grew|economy shrank|growth'), (r'\bpce\b', r'\bpce\b|inflation'),
+                (r'\bism\b|pmi', r'\bism\b|\bpmi\b|manufactur|services'), (r'\badp\b', r'\badp\b|private payroll'),
+                (r'jolts|job openings', r'job openings|jolts'), (r'sentiment|confidence', r'sentiment|confidence')]
+          def related_pat(e):
+              for ep, hp in KW:
+                  if re.search(ep, e['title'], re.I): return hp
+              return None
+          def nums_in(s):
+              res = []
+              for m in re.finditer(r'(-?\d[\d,]*(?:\.\d+)?)\s*(%|percent|k\b|thousand|million|m\b|billion|bn\b)?', s, re.I):
+                  v = float(m.group(1).replace(',', ''))
+                  v *= {'k': 1e3, 'thousand': 1e3, 'million': 1e6, 'm': 1e6, 'billion': 1e9, 'bn': 1e9}.get((m.group(2) or '').lower(), 1)
+                  res.append(v)
+              return res
+          def accept_ai(e, o, heads_txt):
+              a, q = o.get('actual'), re.sub(r'\s+', ' ', str(o.get('quote') or '')).strip().lower()
+              if a in (None, '', 'null') or float(o.get('conf') or 0) < 0.6 or len(q) < 10: return None
+              if not any(q in re.sub(r'\s+', ' ', h).lower() for h in heads_txt): return None      # petikan mesti wujud sebenar
+              v, f = num(a), num(e.get('forecast'))
+              if v is None or f is None: return None
+              if abs(f) >= 1000 and abs(v) < abs(f) / 100: v *= 1000                            # "64" untuk forecast "150K"
+              if not any(abs(x - v) <= max(1e-9, abs(v) * 1e-6) for x in nums_in(q) + [x * 1000 for x in nums_in(q)]): return None
+              if '%' in str(e.get('forecast')) and abs(v - f) > max(3, abs(f) * 2): return None   # nilai tak munasabah
+              if abs(f) >= 1000 and abs(v - f) > abs(f) * 5 + 2e5: return None
+              return v
+          def save_act(e, v, src, quote=''):
+              ACT[e['id']] = {'actual': fmt_like(v, e.get('forecast') or e.get('previous')), 'src': src, 'quote': quote[:200], 'at': int(now),
+                              'title': e['title'], 'date': e['date'], 'forecast': e.get('forecast'), 'previous': e.get('previous'), 'impact': e.get('impact')}
+              print(f"  actual {src}: {e['title']} = {ACT[e['id']]['actual']}")
+          past = [e for e in evs if e['t'] <= now - 15 * 60 and num(e.get('forecast')) is not None]
+          for e in past:
+              if ACT.get(e['id'], {}).get('src') in ('BEA', 'Census'): continue
+              r = official_actual(e)
+              if r: save_act(e, r[0], r[1])
+          SYS_ACT = ("You extract actual released values of US economic indicators from news headlines. For each EVENT, find a "
+                     "headline that explicitly states the actual value of that exact indicator for this release. Return ONLY a JSON array: "
+                     "{\"k\": event index, \"actual\": value with unit such as \"0.3%\", \"64K\", \"4.50%\" or null, \"quote\": the exact "
+                     "headline text you used, copied character for character, \"conf\": 0..1}. Never guess, infer or calculate: if no headline "
+                     "states the number explicitly, actual=null. Make sure m/m vs y/y and core vs headline match the EVENT. For Federal "
+                     "Funds Rate give the upper bound of the target range.")
+          need = [e for e in past if e['id'] not in ACT and e['t'] >= now - 3 * D and related_pat(e)]
+          if need and (KEY or OAI_KEY) and not os.environ.get('FORCE_EVENT', '').strip():
+              parts, pools = [], []
+              for k, e in enumerate(need):
+                  hp = related_pat(e)
+                  pool = sorted([a for a in sent.values() if e['t'] - 15 * 60 <= a.get('ts', 0) <= e['t'] + 30 * H and re.search(hp, a.get('t', ''), re.I)],
+                                key=lambda a: a.get('ts', 0))[:25]
+                  pools.append([a['t'] for a in pool])
+                  parts.append(f"EVENT {k}: {e['title']} | released {e['date']} | forecast {e.get('forecast')} | previous {e.get('previous') or '-'}")
+                  parts += [f'  - {a["t"]}' for a in pool] or ['  - (no headlines)']
+              if any(pools):
+                  try:
+                      arr, used_a = gemini('\n'.join(parts), SYS_ACT)
+                      for o in arr:
+                          k = int(o.get('k', -1))
+                          if 0 <= k < len(need):
+                              v = accept_ai(need[k], o, pools[k])
+                              if v is not None: save_act(need[k], v, 'AI', str(o.get('quote', '')))
+                              elif o.get('actual') not in (None, '', 'null'): print('  ditolak (petikan/nombor tak sah):', need[k]['title'], o.get('actual'))
+                  except Exception as ex:
+                      print('Actual AI GAGAL:', ex)
+          for aid in [a for a, v in ACT.items() if now - v.get('at', now) > 60 * D]: del ACT[aid]
+          AJ['updated'] = int(now)
+          json.dump(AJ, open('data/actuals.json', 'w'), ensure_ascii=False)
+          print('actuals.json:', len(ACT), 'actual automatik')
+          def surp_fx(e, ref):
+              c, sw, ss, n = cat(e['title']), 0.0, 0.0, 0
+              for aid, a in ACT.items():
+                  if aid == e['id']: continue
+                  try: t = datetime.fromisoformat(a['date']).timestamp()
+                  except Exception: continue
+                  if t >= ref or t < ref - 21 * D: continue
+                  av, f = num(a['actual']), num(a.get('forecast'))
+                  if av is None or f is None: continue
+                  p = num(a.get('previous')); dd = max(abs(f - (p if p is not None else f)), abs(f) * 0.02, 1e-9)
+                  s = math.tanh((av - f) / dd) * (-1 if INV.search(a['title']) else 1)
+                  w = 3 * (2 if c != 'other' and cat(a['title']) == c else 1) * math.exp(-(ref - t) / D / 10)
+                  sw += w; ss += w * s; n += 1
+              if not n: return None
+              v = ss / sw * min(1, sw / 4)
+              return {'v': v, 'txt': f"{n} data USD dalam 21 hari (actual automatik) cenderung " + ('beat forecast' if v > 0.05 else 'miss forecast' if v < -0.05 else 'neutral')}
           FORCE = os.environ.get('FORCE_EVENT', '').strip()
           if FORCE: print('Review manual:', FORCE)
           todo = [e for e in evs if e['id'] == FORCE and e['t'] > now] if FORCE else [e for e in evs if now < e['t'] < now + 7 * D and
@@ -490,7 +645,7 @@ jobs:
           reviews = {}
           if todo and (KEY or OAI_KEY):
               yt = (yield_fx(now) or {}).get('txt', 'tiada data yield')
-              week = '; '.join(f"{x['title']} ({x['date'][:10]}, F {x.get('forecast') or '-'}, P {x.get('previous') or '-'})" for x in evs)
+              week = '; '.join(f"{x['title']} ({x['date'][:10]}, F {x.get('forecast') or '-'}, P {x.get('previous') or '-'}" + (f", ACTUAL {ACT[x['id']]['actual']}" if x['id'] in ACT else '') + ')' for x in evs)
               parts = [f'US Treasury yields: {yt}', f"This week's USD high-impact events: {week}", '']
               for k, e in enumerate(todo):
                   lines = [f"EVENT {k}: {e['title']} | {e['date']} | forecast {e.get('forecast') or '-'} | previous {e.get('previous') or '-'} | "
@@ -521,7 +676,7 @@ jobs:
           for e in evs:
               ref = min(now, e['t']); prev = old.get(e['id'], {})
               rv = reviews.get(e['id']) or prev.get('review')
-              fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'nowcast': nowcast_fx(e), 'ai': None}
+              fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'nowcast': nowcast_fx(e), 'surprise': surp_fx(e, ref), 'ai': None}
               if rv:
                   v = clamp((rv['surprise'] - rv['gold']) / 2) * rv['conf']
                   fx['ai'] = {'v': v, 'txt': f"AI review (yakin {round(rv['conf'] * 100)}%): {rv['why']}"}
