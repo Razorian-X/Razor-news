@@ -688,6 +688,23 @@ jobs:
               for start, c in series:
                   if start + 300 <= end_ts + 1: best = c
               return best
+          # ---------- harga gold semasa & volatiliti (ATR 1 jam) untuk paras entry/TP/SL ----------
+          price_ok = False
+          if TD_KEY:
+              try:
+                  url = f'https://api.twelvedata.com/time_series?symbol=XAU/USD&interval=1h&outputsize=60&timezone=UTC&order=ASC&apikey={TD_KEY}'
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'RazorNewsSignal/1.0'}), timeout=30) as r:
+                      d = json.load(r)
+                  if d.get('status') != 'ok': raise RuntimeError(f"{d.get('code')} {d.get('message')}")
+                  bars = [(float(v['high']), float(v['low']), float(v['close'])) for v in d.get('values', [])]
+                  trs = [max(h - l, abs(h - bars[i - 1][2]), abs(l - bars[i - 1][2])) for i, (h, l, c) in enumerate(bars) if i]
+                  atr = sum(trs[-14:]) / len(trs[-14:])
+                  pj = {'updated': int(now), 'price': bars[-1][2], 'atr1h': round(atr, 2), 'hi24': max(b[0] for b in bars[-24:]), 'lo24': min(b[1] for b in bars[-24:])}
+                  json.dump(pj, open('data/price.json', 'w'))
+                  price_ok = True
+                  print(f"price.json: XAU/USD {pj['price']:.2f} · ATR(1j) {pj['atr1h']:.2f}")
+              except Exception as ex:
+                  print('Harga gold GAGAL:', ex)
           todo_r = {}
           for e in evs:
               if e['id'] in RCT and RCT[e['id']].get('chg30') is not None: continue
@@ -698,7 +715,7 @@ jobs:
           elif todo_r and not os.environ.get('FORCE_EVENT', '').strip():
               for k, (t, group) in enumerate(sorted(todo_r.items())[:6]):        # had 6 permintaan setiap run
                   try:
-                      if k: time.sleep(8)                                           # had percuma 8 permintaan/minit
+                      if k or price_ok: time.sleep(8)                               # had percuma 8 permintaan/minit
                       s = td_series(t - 30 * 60, t + 45 * 60)
                       p0, p15, p30 = close_at(s, t), close_at(s, t + 15 * 60), close_at(s, t + 30 * 60)
                       if not (p0 and p30) or p30 == p0 and len(s) < 3: raise RuntimeError('tiada data harga (pasaran tutup?)')
