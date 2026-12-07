@@ -756,6 +756,21 @@ jobs:
               out[e['id']] = {'title': e['title'], 'date': e['date'], 'fx': fx, 'review': rv, 'gp': gp, 'd': d, 'hist': hist}
           json.dump({'updated': int(now), 'weights': W, 'events': out}, open('data/signals.json', 'w'), ensure_ascii=False)
           print('signals.json:', len(out), 'event USD High')
+          # ---------- arkib kekal untuk kalibrasi pemberat (tidak pernah dibuang) ----------
+          HJ = load('data/history.json', {'events': {}}); HEV = HJ.setdefault('events', {})
+          for e in evs:
+              if e['t'] > now: continue
+              o, a, r = out[e['id']], ACT.get(e['id'], {}), RCT.get(e['id'], {})
+              rec = HEV.get(e['id'], {})
+              rec.update({'title': e['title'], 'date': e['date'], 'forecast': e.get('forecast'), 'previous': e.get('previous'),
+                          'fx': {k: round(v['v'], 4) for k, v in o['fx'].items() if v and v.get('v') is not None},
+                          'gp': o['gp'], 'd': o['d']})
+              if a.get('actual') not in (None, ''): rec.update({'actual': a['actual'], 'act_src': a.get('src')})
+              if r.get('chg30') is not None: rec.update({k: r.get(k) for k in ('p0', 'p15', 'p30', 'chg15', 'chg30', 'dir')})
+              HEV[e['id']] = rec
+          HJ['updated'] = int(now)
+          json.dump(HJ, open('data/history.json', 'w'), ensure_ascii=False)
+          print('history.json:', len(HEV), 'event dalam arkib')
           for v in out.values():
               print(f"  {v['date'][:16]}  {v['title'][:40]:40}  gold {v['gp']}% {'BULL' if v['d'] > 0 else 'BEAR' if v['d'] < 0 else 'UNCERTAIN'}")
           PY
