@@ -4,6 +4,27 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM1A18O_1200_L.jpg" length="124149" type="image/jpeg"/>
+      <title>U.S. yields  steady after recent surge; braces for Fed and supply test</title>
+      <pubDate>2026-12-07 13:52:44</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/german-yields-largely-steady-ahead-of-central-bank-gauntlet-5070266</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM520SE_1200_L.jpg" length="203371" type="image/jpeg"/>
+      <title>Dollar pauses off 21-Month peak ahead of central bank gauntlet</title>
+      <pubDate>2026-12-07 10:46:20</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-holds-near-yearly-highs-ahead-of-policy-decisions-5069906</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPED9503H_M.jpg" length="18301" type="image/jpeg"/>
+      <title>Sterling today: Pound edges up as dollar eases before Fed</title>
+      <pubDate>2026-12-07 10:30:01</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/sterling-today-pound-edges-up-as-dollar-eases-before-fed-5070310</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMB409C_L.jpg" length="104336" type="image/jpeg"/>
       <title>Bitcoin down 13.8% at $41,399</title>
       <pubDate>2026-12-05 13:18:22</pubDate>
@@ -51,27 +72,6 @@
       <pubDate>2026-12-03 21:38:43</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/dollar-hits-20mth-high-on-rate-hike-bets-yen-on-intervention-watch-5063219</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3N19K_1200_L.jpg" length="124149" type="image/jpeg"/>
-      <title>U.S. yields ease off 2-week peaks as Tech fatigue draws safe-haven bids</title>
-      <pubDate>2026-12-03 13:36:34</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/euro-yields-steady-near-2week-highs-as-hawkish-signals-lock-in-dec-hike-5063674</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPEC1O0WN_M.jpg" length="18554" type="image/jpeg"/>
-      <title>Sterling today: Pound falls to lowest since April 2025 as dollar firms</title>
-      <pubDate>2026-12-03 09:44:09</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/sterling-today-pound-falls-to-lowest-since-april-2025-as-dollar-firms-5063759</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
-      <title>Dollar pinned at near 21-month high, yen consolidates in intervention territory</title>
-      <pubDate>2026-12-02 20:42:06</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asia-fx-weakens-with-yen-above-160-dollar-steady-as-rate-hike-bets-persist-5060338</link>
     </item>
   </channel>
 </rss>
