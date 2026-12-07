@@ -250,7 +250,23 @@ jobs:
                   seen.add(hid); new.append((hid, t, prompt, off, int(pts)))
           new = new[:120]
           print('Headline baru:', len(new))
-          # teks penuh ucapan/kenyataan Fed (nada sebenar biasanya hanya jelas dalam teks penuh)
+          # teks penuh dokumen rasmi (Fed & BEA) - nada & butiran sebenar biasanya hanya jelas dalam teks penuh
+          MAXC = 60000
+          KEYP = re.compile(r'inflation|interest rate|policy rate|federal funds|monetary policy|outlook|labor market|employment|'
+                            r'tighten|easing|cut|hike|balance sheet|price index|gdp|consumer spending|percent', re.I)
+          def fit(paras):
+              # muat semua jika cukup; jika tidak: pembukaan + penutup + perenggan kata kunci dasar (ikut susunan asal)
+              full = ' '.join(paras)
+              if len(full) <= MAXC: return full
+              keep, size = set(range(min(4, len(paras)))) | set(range(max(0, len(paras) - 4), len(paras))), 0
+              size = sum(len(paras[i]) for i in keep)
+              for i, p in enumerate(paras):
+                  if i not in keep and KEYP.search(p) and size + len(p) < MAXC: keep.add(i); size += len(p)
+              out_, prev = [], -1
+              for i in sorted(keep):
+                  if prev >= 0 and i != prev + 1: out_.append('[…]')   # tandakan bahagian yang dilangkau
+                  out_.append(paras[i]); prev = i
+              return ' '.join(out_)
           def fed_text(url):
               req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36'})
               with urllib.request.urlopen(req, timeout=25) as r:
@@ -258,17 +274,18 @@ jobs:
               html = re.sub(r'(?is)<(script|style|nav|header|footer)[^>]*>.*?</\1>', ' ', html)
               paras = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', p)).strip() for p in re.findall(r'(?is)<p[^>]*>(.*?)</p>', html)]
               paras = [p for p in paras if len(p) > 60 and 'cookie' not in p.lower()]
-              return ' '.join(paras)
+              return fit(paras)
           nfull = 0
           for idx, (hid, t, prompt, off, pts) in enumerate(new):
-              if off and hid.startswith('https://www.federalreserve.gov') and nfull < 6:
+              if off and re.match(r'https://(www\.federalreserve\.gov|(www\.|apps\.)?bea\.gov)/', hid) and nfull < 8:
                   try:
                       txt = fed_text(hid)
                       if len(txt) > 200:
-                          new[idx] = (hid, t, f'[OFFICIAL FULL TEXT] {t} :: {txt[:3000]}', off, pts); nfull += 1
+                          new[idx] = (hid, t, f'[OFFICIAL FULL TEXT] {t} :: {txt}', off, pts); nfull += 1
+                          print(f'  teks penuh: {t[:60]} ({len(txt):,} aksara)')
                   except Exception as e:
                       print('  teks penuh gagal:', hid, e)
-          if nfull: print('Teks penuh Fed dibaca:', nfull)
+          if nfull: print('Teks penuh rasmi dibaca:', nfull)
           SYS = ("You are a forex news analyst. For each numbered headline, judge its likely short-term impact "
                  "(hours to 2 days) on the US dollar (USD) and on gold (XAUUSD). Return ONLY a JSON array with one object "
                  "per headline: {\"i\": index, \"rel\": 0-1 relevance to USD or gold price direction, \"usd\": -1..1 "
@@ -278,7 +295,7 @@ jobs:
                  "catalyst). A report of a past price move with no cause given is a weak signal: keep |usd| and |gold| "
                  "at or below 0.3. Hawkish Fed, strong US data or higher yields usually mean USD up and gold down. "
                  "Weak US data or dovish Fed usually mean USD down and gold up. Items marked [OFFICIAL] come directly "
-                 "from the Federal Reserve, Atlanta Fed GDPNow, BLS, BEA or Census Bureau and may include a summary or the opening of the full text after '::' - judge the actual content "
+                 "from the Federal Reserve, Atlanta Fed GDPNow, BLS, BEA or Census Bureau and may include a summary or the full text after '::' (very long documents keep the opening, the conclusion and policy-relevant paragraphs, joined by […]) - read it fully and judge the actual content "
                  "(e.g. hawkish/dovish tone of a Fed speech, data beat/miss); routine administrative notices get rel=0.")
           clamp = lambda v, a=-1.0: max(a, min(1.0, float(v or 0)))
           used = None
@@ -312,7 +329,9 @@ jobs:
           else:
               longs = [x for x in new if x[2].startswith('[OFFICIAL FULL TEXT]')]
               shorts = [x for x in new if not x[2].startswith('[OFFICIAL FULL TEXT]')]
-              batches = [longs[i:i + 4] for i in range(0, len(longs), 4)] + [shorts[i:i + 40] for i in range(0, len(shorts), 40)]
+              # dokumen panjang: satu setiap panggilan; dokumen sederhana: 3; headline: 40
+              big = [x for x in longs if len(x[2]) > 15000]; mid = [x for x in longs if len(x[2]) <= 15000]
+              batches = [[x] for x in big] + [mid[i:i + 3] for i in range(0, len(mid), 3)] + [shorts[i:i + 40] for i in range(0, len(shorts), 40)]
               for k, batch in enumerate(batches):
                   try:
                       n = 0
