@@ -6,8 +6,15 @@
     <link>https://www.census.gov/economic-indicators/</link>
     <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
     <language>en</language>
-    <pubDate>Mon, 07 Dec 2026 16:00:01 -0500</pubDate>
-    <lastBuildDate>Mon, 07 Dec 2026 16:00:01 -0500</lastBuildDate>
+    <pubDate>Tue, 08 Dec 2026 11:30:01 -0500</pubDate>
+    <lastBuildDate>Tue, 08 Dec 2026 11:30:01 -0500</lastBuildDate>
+    <item>
+      <title>U.S. International Trade in Goods and Services</title>
+      <link>https://www.census.gov/foreign-trade/index.html</link>
+      <description><![CDATA[The nation's international trade deficit in goods and services increased to $120.3 billion in October from $104.5 billion in September (revised), as imports increased more than exports.<p><br>October 2026: 15.0° % Change<br>September 2026 (r): -0.8° % Change<br></p>]]></description>
+      <guid isPermaLink="false">intl_trade</guid>
+      <pubDate>Tue, 08 Dec 2026 08:30:00 -0500</pubDate>
+    </item>
     <item>
       <title>Quarterly Financial Report</title>
       <link>https://www.census.gov/econ/qfr/</link>
@@ -37,17 +44,17 @@
       <pubDate>Tue, 01 Dec 2026 10:00:00 -0500</pubDate>
     </item>
     <item>
-      <title>Advance U.S. International Trade in Goods</title>
-      <link>https://www.census.gov/econ/indicators/index.html</link>
-      <description><![CDATA[The advance international trade deficit in goods increased to $149.5 billion in October from $135.1 billion in September as imports increased more than exports.<p><br>October 2026: 10.7° % Change<br>September 2026: 2.2° % Change<br></p>]]></description>
-      <guid isPermaLink="false">adv_intl_trade</guid>
-      <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
-    </item>
-    <item>
       <title>Advance Wholesale Inventories</title>
       <link>https://www.census.gov/econ/indicators/index.html</link>
       <description><![CDATA[October end-of-month inventories were $1,023.4 billion, up 0.9 percent (+/- 0.4 percent) from last month.<p><br>October 2026: +0.9 % Change in Inventories<br>September 2026 (r): +0.8 % Change in Inventories<br></p>]]></description>
       <guid isPermaLink="false">adv_mwts</guid>
+      <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Advance U.S. International Trade in Goods</title>
+      <link>https://www.census.gov/econ/indicators/index.html</link>
+      <description><![CDATA[The advance international trade deficit in goods increased to $149.5 billion in October from $135.1 billion in September as imports increased more than exports.<p><br>October 2026: 10.7° % Change<br>September 2026: 2.2° % Change<br></p>]]></description>
+      <guid isPermaLink="false">adv_intl_trade</guid>
       <pubDate>Fri, 27 Nov 2026 08:30:00 -0500</pubDate>
     </item>
     <item>
@@ -114,24 +121,17 @@
       <pubDate>Mon, 09 Nov 2026 10:00:00 -0500</pubDate>
     </item>
     <item>
-      <title>U.S. International Trade in Goods and Services</title>
-      <link>https://www.census.gov/foreign-trade/index.html</link>
-      <description><![CDATA[The nation's international trade deficit in goods and services decreased to $105.0 billion in September from $105.7 billion in August (revised), as exports increased more than imports.<p><br>September 2026: -0.7° % Change<br>August 2026 (r): 13.9° % Change<br></p>]]></description>
-      <guid isPermaLink="false">intl_trade</guid>
-      <pubDate>Wed, 04 Nov 2026 08:30:00 -0500</pubDate>
+      <title>Housing Vacancies and Homeownership</title>
+      <link>https://www.census.gov/housing/hvs/</link>
+      <description><![CDATA[The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025. The homeownership rates in the Northeast, Midwest, South, and West were not statistically different from third quarter 2025 rates.<p><br>3rd Qtr 2026: +0.2* Percentage Points<br>3rd Qtr 2025: -0.3* Percentage Points<br></p>]]></description>
+      <guid isPermaLink="false">homeownership</guid>
+      <pubDate>Wed, 28 Oct 2026 10:00:00 -0400</pubDate>
     </item>
     <item>
       <title>Rental Vacancy Rate</title>
       <link>https://www.census.gov/housing/hvs/</link>
       <description><![CDATA[The rental vacancy rate of 7.6 percent was higher than the rate in the third quarter 2025. Compared to the third quarter 2025, the rental vacancy rates were higher in the Northeast and West, and they were not statistically different in the Midwest and South.<p><br>3rd Qtr 2026: +0.5 Percentage Points<br>3rd Qtr 2025: +0.2* Percentage Points<br></p>]]></description>
       <guid isPermaLink="false">rental_vacancy</guid>
-      <pubDate>Wed, 28 Oct 2026 10:00:00 -0400</pubDate>
-    </item>
-    <item>
-      <title>Housing Vacancies and Homeownership</title>
-      <link>https://www.census.gov/housing/hvs/</link>
-      <description><![CDATA[The homeownership rate of 65.5 percent was not statistically different from the rate in the third quarter 2025. The homeownership rates in the Northeast, Midwest, South, and West were not statistically different from third quarter 2025 rates.<p><br>3rd Qtr 2026: +0.2* Percentage Points<br>3rd Qtr 2025: -0.3* Percentage Points<br></p>]]></description>
-      <guid isPermaLink="false">homeownership</guid>
       <pubDate>Wed, 28 Oct 2026 10:00:00 -0400</pubDate>
     </item>
   </channel>

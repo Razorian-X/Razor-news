@@ -12,6 +12,14 @@
       <link>https://www.atlantafed.org</link>
     </image>
     <item>
+      <title>Latest Fourth-Quarter GDP Growth Estimate 1.6 Percent</title>
+      <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
+      <pubDate>Tue, 08 Dec 2026 11:14:00 EST</pubDate>
+      <description>The GDPNow model estimate for real GDP growth (seasonally adjusted annual rate) in the fourth quarter of 2026 is 1.6 percent on December 8, down from 3.1 percent on December 1. After recent releases from the US Census Bureau, the US Bureau of Labor Statistics, the US Bureau of Economic Analysis, and the Institute for Supply Management, the nowcasts of fourth-quarter real personal consumption expenditures growth and fourth-quarter real gross private domestic investment growth decreased from 3.3 percent and 15.6 percent, respectively, to 2.5 percent and 11.1 percent, while the nowcast of the change in the contribution of net exports to real GDP growth decreased from -2.15 percentage points to -2.33 percentage points.
+The next GDPNow update is  Wednesday, December 9. Please see the "Release Dates" tab for a list of upcoming releases.</description>
+      <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=471eec118cfa49c6a0d1bc6219a33f45</guid>
+    </item>
+    <item>
       <title>Latest Fourth-Quarter GDP Growth Estimate 3.1 Percent</title>
       <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
       <pubDate>Tue, 01 Dec 2026 10:59:00 EST</pubDate>
@@ -127,15 +135,6 @@ The next GDPNow update is  Thursday, October 15. Please see the "Release Dates" 
 
 The next GDPNow update is Thursday, October 8. Please see the "Release Dates" tab for a list of upcoming releases.</description>
       <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=fdae02409c954c588e30a6f3f810a0bc</guid>
-    </item>
-    <item>
-      <title>Latest Third-Quarter GDP Growth Estimate 3.7 Percent</title>
-      <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
-      <pubDate>Thu, 01 Oct 2026 10:58:00 EST</pubDate>
-      <description>The GDPNow model estimate for real GDP growth (seasonally adjusted annual rate) in the third quarter of 2026 is 3.7 percent on October 1, unchanged from September 30 after rounding. After this morning’s releases from the US Census Bureau and the Institute for Supply Management, an increase in the nowcast of third-quarter real gross private domestic investment growth from 20.7 percent to 21.4 percent was offset by a decrease in the nowcast of third-quarter real personal consumption expenditures growth from 3.5 percent to 3.3.
-
-The next GDPNow update is  Tuesday, October 6. Please see the "Release Dates" tab for a list of upcoming releases.</description>
-      <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=b496b1ea7b654fa9ba8c2d053ab97746</guid>
     </item>
   </channel>
 </rss>

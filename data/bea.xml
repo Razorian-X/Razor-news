@@ -4,8 +4,8 @@
     <title>U.S. Bureau of Economic Analysis</title>
     <link>https://www.bea.gov</link>
     <description>U.S. Bureau of Economic Analysis</description>
-    <pubDate>Wed, 02 Dec 2026 08:30:00 EST</pubDate>
-    <lastBuildDate>Wed, 02 Dec 2026 08:30:00 EST</lastBuildDate>
+    <pubDate>Tue, 08 Dec 2026 08:30:00 EST</pubDate>
+    <lastBuildDate>Tue, 08 Dec 2026 08:30:00 EST</lastBuildDate>
     <image>
       <url>https://www.bea.gov/favicon.ico</url>
       <title>BEA - Bureau of Economic Analysis</title>
@@ -15,6 +15,34 @@
     </image>
     <language>en-us</language>
     <ttl>17</ttl>
+    <item name="U.S. International Trade in Goods and Services">
+      <dbId>102</dbId>
+      <title>U.S. International Trade in Goods and Services, October 2026</title>
+      <link>https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026</link>
+      <guid isPermaLink="true">https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026</guid>
+      <description><![CDATA[<p>The U.S. goods and services trade deficit increased in October 2026 according to the U.S. Bureau of Economic Analysis and the U.S. Census Bureau. The deficit increased from $104.5 billion in September (revised) to $120.3 billion in October, as imports increased more than exports. The goods deficit increased $14.6 billion in October to $150.3 billion. The services surplus decreased $1.2 billion in October to $30.0 billion.</p>]]></description>
+      <data>
+        <main>
+          <current>
+            <infoDate>October 2026</infoDate>
+            <percentChange>-$120.3 billion</percentChange>
+            <rateChange>
+            </rateChange>
+          </current>
+          <previous>
+            <infoDate>September 2026</infoDate>
+            <percentChange>-$104.5 billion</percentChange>
+          </previous>
+        </main>
+      </data>
+      <NextReleaseDate>January 7, 2027</NextReleaseDate>
+      <unitsOfMeasure>BLN$</unitsOfMeasure>
+      <changeUnit>PCT</changeUnit>
+      <linkHistoric>https://apps.bea.gov/histdata/</linkHistoric>
+      <linkArchive>https://www.bea.gov/news/archive</linkArchive>
+      <pdf>https://www.bea.gov/sites/default/files/2026-12/trad1026.pdf</pdf>
+      <pubDate>Tue, 08 Dec 2026 08:30:00 EST</pubDate>
+    </item>
     <item name="GDP by County and Personal Income by County">
       <dbId>
       </dbId>
@@ -170,34 +198,6 @@
       <linkArchive>https://www.bea.gov/news/archive</linkArchive>
       <pdf>https://cms.bea.gov/system/files/2026-11/ores1126.pdf</pdf>
       <pubDate>Wed, 18 Nov 2026 10:00:00 EST</pubDate>
-    </item>
-    <item name="U.S. International Trade in Goods and Services">
-      <dbId>102</dbId>
-      <title>U.S. International Trade in Goods and Services, September 2026</title>
-      <link>https://www.bea.gov/news/2026/us-international-trade-goods-and-services-september-2026</link>
-      <guid isPermaLink="true">https://www.bea.gov/news/2026/us-international-trade-goods-and-services-september-2026</guid>
-      <description><![CDATA[<p>The U.S. goods and services trade deficit decreased in September 2026 according to the U.S. Bureau of Economic Analysis and the U.S. Census Bureau. The deficit decreased from $105.7 billion in August (revised) to $105.0 billion in September, as exports increased more than imports. The goods deficit decreased $0.7 billion in September to $135.9 billion. The services surplus decreased less than $0.1 billion in September to $30.9 billion.</p>]]></description>
-      <data>
-        <main>
-          <current>
-            <infoDate>September 2026</infoDate>
-            <percentChange>-$105.0 billion</percentChange>
-            <rateChange>
-            </rateChange>
-          </current>
-          <previous>
-            <infoDate>August 2026</infoDate>
-            <percentChange>-$105.7 billion</percentChange>
-          </previous>
-        </main>
-      </data>
-      <NextReleaseDate>December 8, 2026</NextReleaseDate>
-      <unitsOfMeasure>BLN$</unitsOfMeasure>
-      <changeUnit>PCT</changeUnit>
-      <linkHistoric>https://apps.bea.gov/histdata/</linkHistoric>
-      <linkArchive>https://www.bea.gov/news/archive</linkArchive>
-      <pdf>https://www.bea.gov/sites/default/files/2026-11/trad0926.pdf</pdf>
-      <pubDate>Wed, 04 Nov 2026 08:30:00 EST</pubDate>
     </item>
     <item name="Personal Income and Outlays">
       <dbId>100</dbId>
