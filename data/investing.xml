@@ -4,18 +4,32 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L1I1_1200_L.jpg" length="217057" type="image/jpeg"/>
+      <title>Asian currencies mixed as dollar firms; RBA holds, won rally reverses</title>
+      <pubDate>2026-12-08 04:05:20</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-firms-rba-holds-won-rally-reverses-5072440</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM520SE_1200_L.jpg" length="203371" type="image/jpeg"/>
+      <title>Dollar pauses off 21-Month peak ahead of central bank gauntlet</title>
+      <pubDate>2026-12-07 21:53:54</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-holds-near-yearly-highs-ahead-of-policy-decisions-5069906</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4030T_1200_L.jpg" length="241849" type="image/jpeg"/>
+      <title>BofA recommends selling AUD/NZD ahead of central bank meetings</title>
+      <pubDate>2026-12-07 15:19:53</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/bofa-recommends-selling-audnzd-ahead-of-central-bank-meetings-93CH-5071381</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM1A18O_1200_L.jpg" length="124149" type="image/jpeg"/>
       <title>U.S. yields  steady after recent surge; braces for Fed and supply test</title>
       <pubDate>2026-12-07 13:52:44</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/german-yields-largely-steady-ahead-of-central-bank-gauntlet-5070266</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM520SE_1200_L.jpg" length="203371" type="image/jpeg"/>
-      <title>Dollar pauses off 21-Month peak ahead of central bank gauntlet</title>
-      <pubDate>2026-12-07 10:46:20</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-holds-near-yearly-highs-ahead-of-policy-decisions-5069906</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPED9503H_M.jpg" length="18301" type="image/jpeg"/>
@@ -58,20 +72,6 @@
       <pubDate>2026-12-04 12:51:25</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/forex-option-expiries-for-the-ny-cut-on-dec-4-2026-93CH-5067260</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPEE2B13H_M.jpg" length="17431" type="image/jpeg"/>
-      <title>Sterling today: Pound at 19-month low as risk-off lifts dollar, U.S. payrolls loom</title>
-      <pubDate>2026-12-04 09:38:09</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/sterling-today-pound-at-19month-low-as-riskoff-lifts-dollar-us-payrolls-loom-5066644</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEE090L2_M.jpg" length="24237" type="image/jpeg"/>
-      <title>Dollar on five-day win streak, yen on watch after Bessent and Katayama call</title>
-      <pubDate>2026-12-03 21:38:43</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/dollar-hits-20mth-high-on-rate-hike-bets-yen-on-intervention-watch-5063219</link>
     </item>
   </channel>
 </rss>
