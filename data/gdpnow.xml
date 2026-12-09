@@ -12,6 +12,14 @@
       <link>https://www.atlantafed.org</link>
     </image>
     <item>
+      <title>Latest Fourth-Quarter GDP Growth Estimate 1.5 Percent</title>
+      <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
+      <pubDate>Wed, 09 Dec 2026 10:47:00 EST</pubDate>
+      <description>The GDPNow model estimate for real GDP growth (seasonally adjusted annual rate) in the fourth quarter of 2026 is 1.5 percent on December 9, down from 1.6 percent on December 8. After this morning’s releases from the US Census Bureau and the National Association of Realtors, the nowcast of fourth-quarter real residential investment growth decreased from -7.4 percent to -10.0 percent.
+The next GDPNow update is  Wednesday, December 16. Please see the "Release Dates" tab for a list of upcoming releases.</description>
+      <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=f2adae7c92b340368f5801540d84e2b5</guid>
+    </item>
+    <item>
       <title>Latest Fourth-Quarter GDP Growth Estimate 1.6 Percent</title>
       <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
       <pubDate>Tue, 08 Dec 2026 11:14:00 EST</pubDate>
@@ -126,15 +134,6 @@ The next GDPNow update is  Tuesday, October 20. Please see the "Release Dates" t
 
 The next GDPNow update is  Thursday, October 15. Please see the "Release Dates" tab for a list of upcoming releases.</description>
       <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=31fe16898ffe42fb82ec40d7945b86ac</guid>
-    </item>
-    <item>
-      <title>Latest Third-Quarter GDP Growth Estimate 3.7 Percent</title>
-      <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
-      <pubDate>Tue, 06 Oct 2026 10:42:00 EST</pubDate>
-      <description> The GDPNow model estimate for real GDP growth (seasonally adjusted annual rate) in the third quarter of 2026 is 3.7 percent on October 6, unchanged from October 1 after rounding. After recent releases from the US Census Bureau, the US Bureau of Labor Statistics, the US Bureau of Economic Analysis, and the Institute for Supply Management, increases in the nowcasts of third-quarter real personal consumption expenditures growth and third-quarter real gross private domestic investment growth from 3.3 percent and 21.4 percent, respectively, to 3.4 percent and 21.5 percent were offset by a decrease nowcast of the contribution of net exports to third-quarter real GDP growth from -2.59 percentage points to -2.69 percentage points.
-
-The next GDPNow update is Thursday, October 8. Please see the "Release Dates" tab for a list of upcoming releases.</description>
-      <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=fdae02409c954c588e30a6f3f810a0bc</guid>
     </item>
   </channel>
 </rss>

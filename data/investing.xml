@@ -4,6 +4,20 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
+      <title>U.S. Treasury yields hover near one-week lows ahead of Fed decision</title>
+      <pubDate>2026-12-09 13:23:01</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/euro-yields-hold-near-4month-lows-ahead-of-fed-rate-call-5075615</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM540RW_1200_L.jpg" length="124149" type="image/jpeg"/>
+      <title>Dollar clings near 21-month peak before Fed reckoning; hawkish RBNZ lifts kiwi</title>
+      <pubDate>2026-12-09 10:48:23</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-hold-steady-kiwi-gains-after-rbnz-hike-5075297</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L1I1_1200_L.jpg" length="217057" type="image/jpeg"/>
       <title>Dollar clings near 21-month peak ahead of Fed; Aussie hovers near 1-year low</title>
       <pubDate>2026-12-08 22:32:05</pubDate>
@@ -58,20 +72,6 @@
       <pubDate>2026-12-07 21:53:54</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-holds-near-yearly-highs-ahead-of-policy-decisions-5069906</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4030T_1200_L.jpg" length="241849" type="image/jpeg"/>
-      <title>BofA recommends selling AUD/NZD ahead of central bank meetings</title>
-      <pubDate>2026-12-07 15:19:53</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/bofa-recommends-selling-audnzd-ahead-of-central-bank-meetings-93CH-5071381</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM1A18O_1200_L.jpg" length="124149" type="image/jpeg"/>
-      <title>U.S. yields  steady after recent surge; braces for Fed and supply test</title>
-      <pubDate>2026-12-07 13:52:44</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/german-yields-largely-steady-ahead-of-central-bank-gauntlet-5070266</link>
     </item>
   </channel>
 </rss>
