@@ -4,6 +4,20 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L1I1_1200_L.jpg" length="217057" type="image/jpeg"/>
+      <title>Dollar clings near 21-month peak ahead of Fed; Aussie hovers near 1-year low</title>
+      <pubDate>2026-12-08 22:32:05</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-firms-rba-holds-won-rally-reverses-5072440</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM240V7_1200_L.jpg" length="98395" type="image/jpeg"/>
+      <title>Nomura raises Bank of England rate hike forecast to three</title>
+      <pubDate>2026-12-08 19:50:45</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/nomura-raises-bank-of-england-rate-hike-forecast-to-three-93CH-5074505</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPED421CU_M.jpg" length="9579" type="image/jpeg"/>
       <title>Canadian dollar steadies as oil weighs, traders await central bank rate decisions</title>
       <pubDate>2026-12-08 14:04:08</pubDate>
@@ -32,13 +46,6 @@
       <link>https://www.investing.com/news/forex-news/citi-sees-usdjpy-intervention-likely-below-164-level-93CH-5072995</link>
     </item>
     <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L1I1_1200_L.jpg" length="217057" type="image/jpeg"/>
-      <title>Dollar clings near 21-month peak ahead of Fed; Aussie hovers near 1-year low</title>
-      <pubDate>2026-12-08 10:32:55</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-firms-rba-holds-won-rally-reverses-5072440</link>
-    </item>
-    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXNPEF1N0Y4_M.jpg" length="28291" type="image/jpeg"/>
       <title>Aussie dollar near 1-yr low after RBA hold; ANZ flags earlier easing risks</title>
       <pubDate>2026-12-08 04:59:25</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-07 13:52:44</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/german-yields-largely-steady-ahead-of-central-bank-gauntlet-5070266</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPED9503H_M.jpg" length="18301" type="image/jpeg"/>
-      <title>Sterling today: Pound edges up as dollar eases before Fed</title>
-      <pubDate>2026-12-07 10:30:01</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/sterling-today-pound-edges-up-as-dollar-eases-before-fed-5070310</link>
     </item>
   </channel>
 </rss>
