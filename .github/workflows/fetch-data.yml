@@ -164,6 +164,122 @@ jobs:
           except Exception as e:
               print('GAGAL GDPNow', e)
           json.dump(nowcast, open('data/nowcast.json', 'w'))
+
+          # ---------- Kalshi: jangkaan pasaran ramalan (API awam, tanpa key) ----------
+          # setiap siri = tangga kontrak "Above X"; dari harga kontrak kita dapat taburan jangkaan pasaran
+          KS = {'cpi_mm': ['KXCPI'], 'core_cpi_mm': ['KXCPICORE'], 'cpi_yy': ['KXCPIYOY'], 'core_cpi_yy': ['KXCPICOREYOY', 'KXCORECPIYOY'],
+                'nfp': ['KXPAYROLLS'], 'ur': ['KXU3', 'KXUNRATE'], 'fed': ['KXFED'], 'core_pce_mm': ['KXPCECORE'], 'pce_mm': ['KXPCE']}
+          HOSTS = ['https://api.elections.kalshi.com/trade-api/v2', 'https://external-api.kalshi.com/trade-api/v2']
+          def kget(path):
+              last = None
+              for h in HOSTS:
+                  try: return json.loads(get(h + path, timeout=25, headers={'User-Agent': UA['User-Agent'], 'Accept': 'application/json'}))
+                  except Exception as e: last = e
+              raise last
+          def prob(m):
+              def f(k):
+                  v = m.get(k + '_dollars')
+                  if v not in (None, ''):
+                      try: return float(v)
+                      except Exception: pass
+                  v = m.get(k)
+                  return float(v) / 100 if isinstance(v, (int, float)) else None
+              b, a, l = f('yes_bid'), f('yes_ask'), f('last_price')
+              if b is not None and a and a >= b and a - b <= 0.25: return (a + b) / 2
+              if l: return l
+              return (a + b) / 2 if (a and b is not None) else None
+          def iso_ts(s):
+              try: return datetime.fromisoformat(str(s).replace('Z', '+00:00')).timestamp()
+              except Exception: return None
+          from datetime import datetime, timedelta
+          try: KJ = json.load(open('data/kalshi.json'))
+          except Exception: KJ = {}
+          kout = {'updated': int(time.time()), 'series': {}}
+          for key, tickers in KS.items():
+              got = None
+              for tk in tickers:
+                  try:
+                      d = kget(f'/events?series_ticker={tk}&status=open&with_nested_markets=true&limit=20')
+                      evl = []
+                      for ev in d.get('events', []):
+                          pts, exp, vol = [], None, 0
+                          for m in ev.get('markets', []):
+                              p = prob(m); st = (m.get('strike_type') or '').lower()
+                              exp = exp or iso_ts(m.get('expected_expiration_time') or m.get('close_time'))
+                              vol += float(m.get('volume') or m.get('volume_fp') or 0)
+                              if p is None: continue
+                              if st in ('greater', 'greater_or_equal') and m.get('floor_strike') is not None:
+                                  pts.append([float(m['floor_strike']), round(p, 4), st])
+                              elif st in ('less', 'less_or_equal') and m.get('cap_strike') is not None:
+                                  pts.append([float(m['cap_strike']), round(1 - p, 4), 'greater_or_equal' if st == 'less' else 'greater'])
+                          if len(pts) >= 2:
+                              evl.append({'ev': ev.get('event_ticker'), 'title': ev.get('title'), 'exp': exp, 'vol': int(vol), 'pts': sorted(pts)})
+                      if evl:
+                          got = {'ticker': tk, 'events': evl}; break
+                      print('  Kalshi', tk, ': tiada event terbuka')
+                  except Exception as e:
+                      print('  Kalshi', tk, 'GAGAL', str(e)[:120])
+              if got:
+                  kout['series'][key] = got
+                  print('OK    Kalshi', key, got['ticker'], [(x['ev'], len(x['pts'])) for x in got['events']][:3])
+              elif key in (KJ.get('series') or {}):
+                  kout['series'][key] = KJ['series'][key]          # simpan data lama jika gagal
+          json.dump(kout, open('data/kalshi.json', 'w'))
+
+          # ---------- penunjuk makro: jobless claims & harga gasoline (FRED, backup EIA / kalendar) ----------
+          try: MJ = json.load(open('data/macro.json'))
+          except Exception: MJ = {}
+          fred_down = [False]
+          def fred(sid):
+              if fred_down[0]: return None            # FRED tak dapat dicapai tadi: jangan buang masa
+              for i in range(2):
+                  try:
+                      rows = list(csv.reader(io.StringIO(get(f'https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}', timeout=25).decode())))
+                      ser = [[r[0], float(r[1])] for r in rows[1:] if len(r) > 1 and r[1] not in ('', '.')][-40:]
+                      if ser: return ser
+                  except Exception as e:
+                      print('  FRED', sid, 'cubaan', i + 1, e); time.sleep(3)
+              fred_down[0] = True
+              return None
+          for sid in ['ICSA', 'CCSA', 'GASREGW']:
+              ser = fred(sid)
+              if not ser and sid == 'GASREGW':
+                  try:   # backup: jadual mingguan EIA (harga runcit gasoline regular AS)
+                      p = Tables(); p.feed(get('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W', timeout=40).decode('utf-8', 'ignore'))
+                      ser = []
+                      for t in p.tables:
+                          for r in t:
+                              m = re.match(r'(\d{4})-(\w{3})\s*$', r[0].strip()) if r else None
+                              if not m: continue
+                              mo = {k[:3]: v for k, v in MON.items()}.get(m.group(2))
+                              # format EIA: baris = tahun-bulan, sel berselang (tarikh, nilai)
+                              cells = [c.strip() for c in r[1:]]
+                              for j in range(0, len(cells) - 1, 2):
+                                  dm = re.match(r'(\d{2})/(\d{2})$', cells[j])
+                                  try: val = float(cells[j + 1])
+                                  except Exception: continue
+                                  if dm and mo: ser.append([f'{m.group(1)}-{int(dm.group(1)):02d}-{int(dm.group(2)):02d}', val])
+                      ser = sorted(dict(ser).items())[-40:] or None
+                      if ser: print('OK    EIA gasoline (backup)', ser[-1])
+                  except Exception as e:
+                      print('GAGAL EIA gasoline', e); ser = None
+              if ser:
+                  MJ[sid] = ser; print('OK    FRED', sid, ser[-1])
+              else:
+                  print('GAGAL', sid, '(guna data lama)' if MJ.get(sid) else '')
+          # backup claims: kalendar FF minggu ini (previous = actual minggu lepas), dikumpul dari minggu ke minggu
+          try:
+              cl_ = json.load(open('data/calendar.json'))
+              ff = dict(MJ.get('FF_CLAIMS', []))
+              for e in cl_:
+                  if e.get('country') == 'USD' and re.match(r'Unemployment Claims$', e.get('title', '')):
+                      m = re.match(r'([\d.]+)K', str(e.get('previous') or ''))
+                      if m: ff[(datetime.fromisoformat(e['date']).date() - timedelta(days=7)).isoformat()] = float(m.group(1)) * 1000
+              MJ['FF_CLAIMS'] = sorted(ff.items())[-40:]
+          except Exception as e:
+              print('  FF claims', e)
+          MJ['updated'] = int(time.time())
+          json.dump(MJ, open('data/macro.json', 'w'))
           PY
 
       - name: Analisis headline dengan AI
@@ -363,7 +479,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, math, os, re, time, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
-          from datetime import datetime, timezone
+          from datetime import datetime, timezone, timedelta
           from email.utils import parsedate_to_datetime
           KEY = os.environ.get('GEMINI_API_KEY', '')
           MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash']
@@ -394,7 +510,9 @@ jobs:
               if left <= 6 * 3600:  return 1 * 3600 - 300    # < 6 jam: setiap jam
               if left <= 24 * 3600: return 3 * 3600 - 300    # 6-24 jam: setiap 3 jam
               return 6 * 3600 - 300                          # > 24 jam: setiap 6 jam
-          W = {'trend': 10, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30, 'surprise': 40}   # pemberat robot (tanpa actual & bias manual)
+          W = {'trend': 10, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30, 'surprise': 40,     # pemberat robot (tanpa actual & bias manual)
+               'market': 40, 'lead': 30, 'drivers': 15, 'bridge': 15}                            # faktor khas: dikira hanya bila ada data
+          BASE = ('trend', 'news', 'yield', 'ai', 'nowcast', 'surprise')
           now = time.time(); H = 3600; D = 86400
           def load(p, d):
               try: return json.load(open(p))
@@ -404,6 +522,7 @@ jobs:
           Y = load('data/yields.json', {})
           old = load('data/signals.json', {}).get('events', {})
           NC = load('data/nowcast.json', {})
+          KJ = load('data/kalshi.json', {}); MJ = load('data/macro.json', {})
           def num(v):
               m = re.match(r'^[<>~]?\s*(-?\d*\.?\d+)\s*([KMBT%]?)', str(v or '').strip().replace(',', ''), re.I)
               return float(m.group(1)) * {'K': 1e3, 'M': 1e6, 'B': 1e9, 'T': 1e12}.get(m.group(2).upper(), 1) if m else None
@@ -484,13 +603,16 @@ jobs:
                   src = f"Atlanta Fed GDPNow {NC['gdpnow']['value']:.1f}%"
               if nc is None: return None
               v = math.tanh((nc - f) / scale) * (-1 if INV.search(title) else 1)
-              return {'v': v, 'nc': nc, 'txt': f"{src} vs forecast {e.get('forecast')} → " +
+              unit = '%'
+              return {'v': v, 'nc': nc, 'rows': [['Sumber', src.rsplit(' ', 1)[0]], ['Nowcast', f'{nc:.2f}{unit}'], ['Forecast pasaran', str(e.get('forecast'))],
+                      ['Beza', f'{nc - f:+.2f} mata peratus']], 'txt': f"{src} vs forecast {e.get('forecast')} → " +
                       ('hampir sama' if abs(v) < 0.2 else 'berisiko keluar LEBIH BAIK untuk USD' if v > 0 else 'berisiko keluar LEBIH LEMAH untuk USD')}
           def gold_of(fx):
               ks = [k for k in fx if fx[k]]; tw = sum(W[k] for k in ks)
               if not tw: return 50, 0
               s = sum(W[k] * fx[k]['v'] for k in ks); ab = sum(W[k] * abs(fx[k]['v']) for k in ks)
-              agree = abs(s) / ab if ab else 0; conf = 100 * tw / sum(W.values()) * (0.4 + 0.6 * agree)
+              tot = sum(W[k] for k in BASE) + sum(W[k] for k in ks if k not in BASE)   # faktor khas tak kurangkan keyakinan event lain
+              agree = abs(s) / ab if ab else 0; conf = 100 * min(1, tw / tot) * (0.4 + 0.6 * agree)
               gp = round(50 - 50 * s / tw)
               return gp, (0 if abs(gp - 50) < 8 or agree < 0.5 or conf < 35 else (1 if gp > 50 else -1))
           evs = []
@@ -509,7 +631,7 @@ jobs:
                  "whether the actual outcome will surprise in a USD-positive or USD-negative direction versus the forecast, and "
                  "the likely gold (XAUUSD) reaction at release. Use only the information given (headlines already scored by "
                  "another model, official Fed/BLS/BEA items marked [OFF], yields, and the week's other events). If evidence is "
-                 "thin or mixed, give low confidence. An OFFICIAL NOWCAST line (Cleveland Fed inflation nowcast or Atlanta Fed GDPNow) is strong evidence for the surprise direction. Return ONLY a JSON array, one object per event: {\"k\": event index, "
+                 "thin or mixed, give low confidence. An OFFICIAL NOWCAST line (Cleveland Fed inflation nowcast or Atlanta Fed GDPNow) and a PREDICTION MARKET line (Kalshi crowd probabilities versus the forecast) are strong evidence for the surprise direction; LEADING INDICATORS, DRIVERS and BRIDGE lines are moderate evidence. Return ONLY a JSON array, one object per event: {\"k\": event index, "
                  "\"surprise\": -1..1 (positive = outcome better for USD than forecast: higher for normal indicators, lower for "
                  "'lower is better' indicators, more hawkish than expected for Fed events), \"gold\": -1..1 (positive = gold up), "
                  "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words, "
@@ -614,6 +736,16 @@ jobs:
               if '%' in str(e.get('forecast')) and abs(v - f) > max(3, abs(f) * 2): return None   # nilai tak munasabah
               if abs(f) >= 1000 and abs(v - f) > abs(f) * 5 + 2e5: return None
               return v
+          def accept_rev(e, o, heads_txt):
+              # revisi NFP bulan lepas: mesti ada petikan sebenar yang mengandungi nombor itu
+              if not re.search(r'non-farm', e['title'], re.I): return None
+              a, q = o.get('rev_prev'), re.sub(r'\s+', ' ', str(o.get('rquote') or '')).strip().lower()
+              if a in (None, '', 'null') or len(q) < 10 or not any(q in re.sub(r'\s+', ' ', h).lower() for h in heads_txt): return None
+              v, p = num(a), num(e.get('previous'))
+              if v is None or p is None: return None
+              if abs(p) >= 1000 and abs(v) < abs(p) / 100: v *= 1000
+              if not any(abs(x - v) <= max(1e-9, abs(v) * 1e-6) for x in nums_in(q) + [x * 1000 for x in nums_in(q)]): return None
+              return v if abs(v - p) <= 400000 else None
           def save_act(e, v, src, quote=''):
               ACT[e['id']] = {'actual': fmt_like(v, e.get('forecast') or e.get('previous')), 'src': src, 'quote': quote[:200], 'at': int(now),
                               'title': e['title'], 'date': e['date'], 'forecast': e.get('forecast'), 'previous': e.get('previous'), 'impact': e.get('impact')}
@@ -628,7 +760,8 @@ jobs:
                      "{\"k\": event index, \"actual\": value with unit such as \"0.3%\", \"64K\", \"4.50%\" or null, \"quote\": the exact "
                      "headline text you used, copied character for character, \"conf\": 0..1}. Never guess, infer or calculate: if no headline "
                      "states the number explicitly, actual=null. Make sure m/m vs y/y and core vs headline match the EVENT. For Federal "
-                     "Funds Rate give the upper bound of the target range.")
+                     "Funds Rate give the upper bound of the target range. For Non-Farm Employment Change also return \"rev_prev\": the REVISED "
+                     "value of the previous month if a headline states it explicitly (e.g. \"64K\"), else null, and \"rquote\": the exact headline text used for rev_prev.")
           need = [e for e in past if e['id'] not in ACT and e['t'] >= now - 3 * D and related_pat(e)]
           if need and (KEY or OAI_KEY) and not os.environ.get('FORCE_EVENT', '').strip():
               parts, pools = [], []
@@ -646,7 +779,11 @@ jobs:
                           k = int(o.get('k', -1))
                           if 0 <= k < len(need):
                               v = accept_ai(need[k], o, pools[k])
-                              if v is not None: save_act(need[k], v, 'AI', str(o.get('quote', '')))
+                              if v is not None:
+                                  save_act(need[k], v, 'AI', str(o.get('quote', '')))
+                                  rp = accept_rev(need[k], o, pools[k])
+                                  if rp is not None:
+                                      ACT[need[k]['id']]['rev_prev'] = fmt_like(rp, need[k].get('previous')); print('  revisi bulan lepas:', ACT[need[k]['id']]['rev_prev'])
                               elif o.get('actual') not in (None, '', 'null'): print('  ditolak (petikan/nombor tak sah):', need[k]['title'], o.get('actual'))
                   except Exception as ex:
                       print('Actual AI GAGAL:', ex)
@@ -664,12 +801,154 @@ jobs:
                   av, f = num(a['actual']), num(a.get('forecast'))
                   if av is None or f is None: continue
                   p = num(a.get('previous')); dd = max(abs(f - (p if p is not None else f)), abs(f) * 0.02, 1e-9)
-                  s = math.tanh((av - f) / dd) * (-1 if INV.search(a['title']) else 1)
+                  rp = num(a.get('rev_prev')); adj = 0.5 * (rp - p) if (rp is not None and p is not None) else 0   # revisi NFP bulan lepas
+                  s = math.tanh((av - f + adj) / dd) * (-1 if INV.search(a['title']) else 1)
                   w = 3 * (2 if c != 'other' and cat(a['title']) == c else 1) * math.exp(-(ref - t) / D / 10)
                   sw += w; ss += w * s; n += 1
               if not n: return None
               v = ss / sw * min(1, sw / 4)
               return {'v': v, 'txt': f"{n} data USD dalam 21 hari (actual automatik) cenderung " + ('beat forecast' if v > 0.05 else 'miss forecast' if v < -0.05 else 'neutral')}
+          # ================= FAKTOR KHAS: pasaran ramalan, penunjuk awal, pemacu harga, jambatan PCE =================
+          MNAME = ['', 'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis']
+          arrow = lambda s: '▲ USD' if s > 0.1 else '▼ USD' if s < -0.1 else '• neutral'
+          def kkey(title):
+              t = title.lower()
+              if 'non-farm employment change' in t: return 'nfp', 1000.0
+              if t.startswith('unemployment rate'): return 'ur', 0.1
+              if 'federal funds rate' in t: return 'fed', 0.25
+              m = re.search(r'\b(core\s+)?(cpi|pce)\b.*\b(m/m|y/y)', t)
+              if m: return ('core_' if m.group(1) else '') + m.group(2) + ('_mm' if m.group(3) == 'm/m' else '_yy'), 0.1
+              return None, None
+          def kcurve(pts, step):
+              # G(y) = peluang nilai sebenar > y. "Above 0.2" pada data 1 perpuluhan bermaksud >= 0.3, iaitu > 0.25 dalam bentuk berterusan
+              xs = sorted([[x + (step / 2 if st == 'greater' else -step / 2), p] for x, p, st in pts])
+              for i in range(1, len(xs)): xs[i][1] = min(xs[i][1], xs[i - 1][1])
+              return xs
+          def kG(xs, y):
+              if y <= xs[0][0]: return xs[0][1]
+              if y >= xs[-1][0]: return xs[-1][1]
+              for (x0, p0), (x1, p1) in zip(xs, xs[1:]):
+                  if x0 <= y <= x1: return p0 + (p1 - p0) * (y - x0) / ((x1 - x0) or 1)
+          def kmed(xs):
+              if xs[0][1] < 0.5: return xs[0][0], 'bawah'
+              if xs[-1][1] > 0.5: return xs[-1][0], 'atas'
+              for (x0, p0), (x1, p1) in zip(xs, xs[1:]):
+                  if p0 >= 0.5 >= p1: return x0 + (p0 - 0.5) / ((p0 - p1) or 1) * (x1 - x0), ''
+              return xs[0][0], ''
+          def fmt2(v, ref):
+              r = str(ref or '')
+              if '%' in r: return f'{v:.2f}%'
+              if abs(v) >= 1000: return f'{v / 1000:.0f}K'
+              return f'{v:.2f}'
+          def market_fx(e):
+              key, step = kkey(e['title']); f = num(e.get('forecast'))
+              ser = (KJ.get('series') or {}).get(key) if key else None
+              if not ser or f is None: return None
+              best = None
+              for ev in ser.get('events', []):
+                  if ev.get('exp') is None: continue
+                  dt = ev['exp'] - e['t']
+                  if -36 * H <= dt <= 72 * H and (best is None or abs(dt) < abs(best['exp'] - e['t'])): best = ev
+              if not best: return None
+              pts = best['pts']
+              if abs(f) >= 1000 and max(abs(x[0]) for x in pts) < 5000: pts = [[x * 1000, p, st] for x, p, st in pts]   # strike dalam ribu
+              xs = kcurve(pts, step)
+              hi = kG(xs, f + step / 2); lo = 1 - kG(xs, f - step / 2); same = max(0.0, 1 - hi - lo)
+              med, edge = kmed(xs)
+              inv = -1 if INV.search(e['title']) else 1
+              v = clamp((hi - lo) * 1.4) * inv
+              tilt = 'hampir seimbang' if abs(hi - lo) < 0.1 else ('condong LEBIH TINGGI' if hi > lo else 'condong LEBIH RENDAH')
+              rows = [['Pasaran', f"Kalshi · {best.get('title') or best.get('ev')}"],
+                      ['Jangkaan tengah', f"{'≥ ' if edge == 'atas' else '≤ ' if edge == 'bawah' else ''}{fmt2(med, e.get('forecast'))} vs forecast {e.get('forecast')}"],
+                      ['Peluang ATAS forecast', f'{hi * 100:.0f}%']]
+              if key != 'nfp': rows.append(['Peluang SAMA', f'{same * 100:.0f}%'])
+              rows += [['Peluang BAWAH forecast', f'{lo * 100:.0f}%'], ['Volume dagangan', f"{best.get('vol', 0):,} kontrak"]]
+              return {'v': v, 'hi': round(hi, 3), 'lo': round(lo, 3), 'med': med, 'rows': rows,
+                      'txt': f"Pasaran ramalan {tilt} daripada forecast ({hi * 100:.0f}% atas, {lo * 100:.0f}% bawah) → " +
+                             ('hampir neutral' if abs(v) < 0.15 else 'berisiko LEBIH BAIK untuk USD' if v > 0 else 'berisiko LEBIH LEMAH untuk USD')}
+          def ser_of(k): return [(d, v) for d, v in (MJ.get(k) or [])]
+          def avg4(sr, upto):
+              a = [v for d, v in sr if d <= upto][-4:]
+              return sum(a) / len(a) if len(a) == 4 else None
+          def last_act(pat, lo, hi):
+              best = None
+              for a in ACT.values():
+                  if not re.search(pat, a.get('title', ''), re.I): continue
+                  try: t = datetime.fromisoformat(a['date']).timestamp()
+                  except Exception: continue
+                  if lo <= t < hi and (best is None or t > best[0]): best = (t, a)
+              return best[1] if best else None
+          def lead_fx(e):
+              # penunjuk awal pasaran buruh sebelum NFP / kadar pengangguran
+              if not re.search(r'non-farm employment change|^unemployment rate', e['title'], re.I): return None
+              ref = min(now, e['t']); d0 = datetime.fromtimestamp(ref, timezone.utc).date()
+              parts, rows = [], []
+              ic, src = (ser_of('ICSA'), 'FRED') if MJ.get('ICSA') else (ser_of('FF_CLAIMS'), 'kalendar')
+              a1, a0 = avg4(ic, d0.isoformat()), avg4(ic, (d0 - timedelta(days=30)).isoformat())
+              if a1 and a0:
+                  s = -math.tanh((a1 - a0) / 12000); parts.append((0.4, s))
+                  rows.append(['Initial claims (purata 4 mgg)', f'{a0 / 1000:.0f}K → {a1 / 1000:.0f}K ({(a1 - a0) / 1000:+.0f}K) {arrow(s)}'])
+              cc = ser_of('CCSA'); c1, c0 = avg4(cc, d0.isoformat()), avg4(cc, (d0 - timedelta(days=30)).isoformat())
+              if c1 and c0:
+                  s = -math.tanh((c1 - c0) / 40000); parts.append((0.15, s))
+                  rows.append(['Continuing claims', f'{c1 / 1e6:.2f}M ({(c1 - c0) / 1000:+.0f}K) {arrow(s)}'])
+              for pat, w, name in [(r'\bADP\b', 0.3, 'ADP'), (r'ISM Services PMI', 0.1, 'ISM Services PMI'),
+                                   (r'ISM Manufacturing PMI', 0.05, 'ISM Manufacturing PMI'), (r'JOLTS', 0.1, 'JOLTS')]:
+                  a = last_act(pat, e['t'] - 12 * D, ref)
+                  if not a: continue
+                  av, f = num(a['actual']), num(a.get('forecast'))
+                  if av is None or f is None: continue
+                  sc = max(abs(f) * 0.5, 40000) if name == 'ADP' else 300000 if name == 'JOLTS' else 1.5
+                  s = math.tanh((av - f) / sc); parts.append((w, s))
+                  rows.append([name, f"A {a['actual']} vs F {a.get('forecast')} {arrow(s)}"])
+              if not parts: return None
+              sw = sum(w for w, _ in parts); v = sum(w * s for w, s in parts) / sw * min(1, sw / 0.45)
+              return {'v': v, 'rows': rows, 'txt': f'{len(parts)} penunjuk awal pasaran buruh condong ' +
+                      ('KUAT → sokong USD' if v > 0.1 else 'LEMAH → lemahkan USD' if v < -0.1 else 'bercampur')}
+          def mavg(sr, y, m):
+              a = [v for d, v in sr if d.startswith(f'{y}-{m:02d}')]
+              return sum(a) / len(a) if a else None
+          def drivers_fx(e):
+              # harga gasoline bulan rujukan berbanding apa yang tersirat dalam forecast (headline − core)
+              m = re.match(r'(CPI|PPI) m/m$', e['title'], re.I); f = num(e.get('forecast'))
+              gs = MJ.get('GASREGW') or []
+              if not m or f is None or not gs: return None
+              d = datetime.fromtimestamp(e['t'], timezone.utc)
+              y1, m1 = (d.year, d.month - 1) if d.month > 1 else (d.year - 1, 12); y0, m0 = (y1, m1 - 1) if m1 > 1 else (y1 - 1, 12)
+              g1, g0 = mavg(gs, y1, m1), mavg(gs, y0, m0)
+              core = next((x for x in evs if x['grp'] == e['grp'] and re.match(rf'Core {m.group(1)} m/m$', x['title'], re.I)), None)
+              fc = num(core.get('forecast')) if core else None
+              if not (g1 and g0) or fc is None: return None
+              pch = (g1 / g0 - 1) * 100; cpi = m.group(1).upper() == 'CPI'
+              wgt, csh, food = (0.035, 0.79, 0.04) if cpi else (0.02, 0.85, 0.03)        # pemberat gasoline, bahagian core, sumbangan makanan
+              energy = pch * wgt * 1.25                                                  # tenaga lain biasanya ikut arah gasoline
+              est = csh * fc + energy + food
+              v = math.tanh((est - f) / 0.1)
+              return {'v': v, 'rows': [['Gasoline purata', f'{MNAME[m0]} ${g0:.2f} → {MNAME[m1]} ${g1:.2f} ({pch:+.1f}%)'],
+                                       ['Sumbangan tenaga', f'{energy:+.2f} mata peratus'],
+                                       ['Anggaran headline', f'{est:.2f}% (core {core.get("forecast")} × {csh} + tenaga + makanan)'],
+                                       ['Forecast headline', str(e.get('forecast'))]],
+                      'txt': f'Gasoline {pch:+.1f}% bulan rujukan → headline ' +
+                             ('hampir ikut forecast' if abs(v) < 0.2 else 'berisiko LEBIH TINGGI dari forecast (sokong USD)' if v > 0 else 'berisiko LEBIH RENDAH dari forecast (lemahkan USD)')}
+          def bridge_fx(e):
+              # anggaran PCE dari CPI + PPI bulan yang sama (komponen PPI seperti tambang udara & kesihatan masuk PCE)
+              m = re.match(r'(Core )?PCE Price Index m/m$', e['title'], re.I); f = num(e.get('forecast'))
+              if not m or f is None: return None
+              core, ref = bool(m.group(1)), min(now, e['t'])
+              c = last_act(r'^Core CPI m/m$' if core else r'^CPI m/m$', e['t'] - 35 * D, ref)
+              if not c or num(c['actual']) is None: return None
+              est = num(c['actual']) - (0.03 if core else 0.02)
+              rows = [[('Core CPI' if core else 'CPI') + ' m/m', f"A {c['actual']} (F {c.get('forecast')})"]]
+              p = last_act(r'^Core PPI m/m$' if core else r'^PPI m/m$', e['t'] - 35 * D, ref)
+              if p and num(p['actual']) is not None and num(p.get('forecast')) is not None:
+                  est += 0.25 * (num(p['actual']) - num(p.get('forecast')))
+                  rows.append([('Core PPI' if core else 'PPI') + ' m/m', f"A {p['actual']} (F {p.get('forecast')})"])
+              rows.append(['Anggaran PCE', f'{est:.2f}% vs forecast {e.get("forecast")}'])
+              v = math.tanh((est - f) / 0.06)
+              return {'v': v, 'rows': rows, 'txt': f'Anggaran dari CPI{" + PPI" if p else ""} {est:.2f}% → ' +
+                      ('hampir sama dengan forecast' if abs(v) < 0.2 else 'berisiko LEBIH TINGGI (sokong USD)' if v > 0 else 'berisiko LEBIH RENDAH (lemahkan USD)')}
+          SPECIAL = {'market': market_fx, 'lead': lead_fx, 'drivers': drivers_fx, 'bridge': bridge_fx}
+          SPNAME = {'market': 'PREDICTION MARKET (Kalshi)', 'lead': 'LEADING INDICATORS', 'drivers': 'DRIVERS', 'bridge': 'BRIDGE'}
           # ================= REAKSI GOLD AUTOMATIK (Twelve Data XAU/USD, candle 5 minit) =================
           TD_KEY = os.environ.get('TWELVEDATA_API_KEY', '')
           RJ = load('data/reactions.json', {'items': {}}); RCT = RJ.setdefault('items', {})
@@ -750,6 +1029,10 @@ jobs:
                            + ('lower is better for USD' if INV.search(e['title']) else 'higher is better for USD')]
                   ncx = nowcast_fx(e)
                   if ncx: lines.append(f"  OFFICIAL NOWCAST: {ncx['txt']}")
+                  for sk, fn in SPECIAL.items():
+                      try: sx = fn(e)
+                      except Exception as ex: sx = None; print('  faktor', sk, 'ralat', ex)
+                      if sx: lines.append(f"  {SPNAME[sk]}: {sx['txt']} | " + '; '.join(f'{a}: {b}' for a, b in sx['rows']))
                   for w, c, a in heads(e, now, 72)[:15]:
                       lines.append(f"  - {'[OFF] ' if a.get('off') else ''}{a.get('t', '')[:160]} (usd {a.get('usd', 0):+.1f}, gold {a.get('gold', 0):+.1f})")
                   if len(lines) == 1: lines.append('  - (no related headlines)')
@@ -778,6 +1061,9 @@ jobs:
               ref = min(now, e['t']); prev = old.get(e['id'], {})
               rv = reviews.get(e['id']) or prev.get('review')
               fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'nowcast': nowcast_fx(e), 'surprise': surp_fx(e, ref), 'ai': None}
+              for sk, fn in SPECIAL.items():
+                  try: fx[sk] = fn(e)
+                  except Exception as ex: fx[sk] = None; print('  faktor', sk, e['title'], 'ralat', ex)
               if rv:
                   v = clamp((rv['surprise'] - rv['gold']) / 2) * rv['conf']
                   fx['ai'] = {'v': v, 'txt': f"AI review (yakin {round(rv['conf'] * 100)}%): {rv['why']}"}
@@ -803,10 +1089,27 @@ jobs:
                           'gp': o['gp'], 'd': o['d']})
               if a.get('actual') not in (None, ''): rec.update({'actual': a['actual'], 'act_src': a.get('src')})
               if r.get('chg30') is not None: rec.update({k: r.get(k) for k in ('p0', 'p15', 'p30', 'chg15', 'chg30', 'dir')})
+              mk = o['fx'].get('market')
+              if mk and mk.get('hi') is not None: rec['mkt'] = {'hi': mk['hi'], 'lo': mk['lo'], 'med': mk.get('med')}
+              if a.get('rev_prev'): rec['rev_prev'] = a['rev_prev']
               HEV[e['id']] = rec
           HJ['updated'] = int(now)
           json.dump(HJ, open('data/history.json', 'w'), ensure_ascii=False)
           print('history.json:', len(HEV), 'event dalam arkib')
+          # ---------- rekod ketepatan: setiap jenis news & setiap faktor (untuk paparan dan kalibrasi nanti) ----------
+          types, facs = {}, {}
+          for r in HEV.values():
+              dr = r.get('dir')
+              if dr is None: continue
+              tp = types.setdefault(re.sub(r'\s+', ' ', r['title']).strip(), {'n': 0, 'hit': 0, 'unc': 0, 'flat': 0})
+              if not r.get('d'): tp['unc'] += 1
+              elif dr == 0: tp['flat'] += 1
+              else: tp['n'] += 1; tp['hit'] += int(r['d'] == dr)
+              for k, v in (r.get('fx') or {}).items():
+                  if dr == 0 or abs(v) < 0.05: continue
+                  fc_ = facs.setdefault(k, {'n': 0, 'hit': 0}); fc_['n'] += 1; fc_['hit'] += int((-1 if v > 0 else 1) == dr)
+          json.dump({'updated': int(now), 'types': types, 'factors': facs}, open('data/calib.json', 'w'), ensure_ascii=False)
+          print('calib.json:', sum(t['n'] for t in types.values()), 'signal berarah dinilai')
           for v in out.values():
               print(f"  {v['date'][:16]}  {v['title'][:40]:40}  gold {v['gp']}% {'BULL' if v['d'] > 0 else 'BEAR' if v['d'] < 0 else 'UNCERTAIN'}")
           PY
