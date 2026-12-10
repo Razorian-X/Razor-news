@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4S0T5_1200_L.jpg" length="139752" type="image/jpeg"/>
+      <title>Asia FX: Yen hovers near intervention zone as dollar firms after Fed hike</title>
+      <pubDate>2026-12-10 04:05:06</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asia-fx-yen-hovers-near-intervention-zone-as-dollar-firms-after-fed-hike-5078107</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
       <title>Short-term U.S. Treasury yields turn higher as Fed signals more rate hikes in 2027</title>
       <pubDate>2026-12-09 19:26:22</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-08 04:59:25</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/aussie-dollar-near-1yr-low-after-rba-hold-anz-flags-earlier-easing-risks-5072488</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM520SE_1200_L.jpg" length="203371" type="image/jpeg"/>
-      <title>Dollar pauses off 21-Month peak ahead of central bank gauntlet</title>
-      <pubDate>2026-12-07 21:53:54</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-holds-near-yearly-highs-ahead-of-policy-decisions-5069906</link>
     </item>
   </channel>
 </rss>
