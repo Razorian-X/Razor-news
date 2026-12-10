@@ -280,6 +280,50 @@ jobs:
               print('  FF claims', e)
           MJ['updated'] = int(time.time())
           json.dump(MJ, open('data/macro.json', 'w'))
+          # ---------- kedudukan pasaran: CFTC COT gold, aliran ETF GLD, VIX & indeks dolar ----------
+          try: PJ = json.load(open('data/positioning.json'))
+          except Exception: PJ = {}
+          JH = {'User-Agent': UA['User-Agent'], 'Accept': 'application/json'}
+          cot = {r[0]: r for r in PJ.get('cot', [])}
+          try:   # API awam CFTC (Disaggregated Futures Only), kod 088691 = Gold COMEX
+              q = ('https://publicreporting.cftc.gov/resource/72hh-3qpy.json?cftc_contract_market_code=088691'
+                   '&$order=report_date_as_yyyy_mm_dd%20DESC&$limit=160')
+              for r in json.loads(get(q, timeout=40, headers=JH)):
+                  try: cot[r['report_date_as_yyyy_mm_dd'][:10]] = [r['report_date_as_yyyy_mm_dd'][:10], float(r['m_money_positions_long_all']), float(r['m_money_positions_short_all']), float(r['open_interest_all'])]
+                  except Exception: pass
+              print('OK    CFTC COT API', len(cot), 'minggu')
+          except Exception as e:
+              print('GAGAL CFTC COT API', e)
+              try:   # backup: fail teks minggu semasa
+                  for r in csv.reader(io.StringIO(get('https://www.cftc.gov/dea/newcot/f_disagg.txt', timeout=40).decode('latin-1'))):
+                      if r and r[0].strip().startswith('GOLD - COMMODITY EXCHANGE'):
+                          cot[r[2].strip()] = [r[2].strip(), float(r[13]), float(r[14]), float(r[7])]; print('OK    CFTC COT teks', r[2].strip())
+              except Exception as e2:
+                  print('GAGAL CFTC COT teks', e2)
+          PJ['cot'] = sorted(cot.values())[-160:]
+          try:   # pegangan emas SPDR GLD (tan)
+              rows = list(csv.reader(io.StringIO(get('https://www.spdrgoldshares.com/assets/dynamic/GLD/GLD_US_archive_EN.csv', timeout=40).decode('utf-8-sig', 'ignore'))))
+              hi = next(i for i, r in enumerate(rows) if any('Tonnes' in c for c in r))
+              it = next(i for i, c in enumerate(rows[hi]) if 'Tonnes' in c); ser = []
+              for r in rows[hi + 1:]:
+                  try: ser.append([datetime.strptime(r[0].strip(), '%d-%b-%Y').date().isoformat(), float(r[it].replace(',', ''))])
+                  except Exception: continue
+              if ser: PJ['gld'] = sorted(ser)[-90:]; print('OK    GLD', PJ['gld'][-1])
+          except Exception as e:
+              print('GAGAL GLD', e)
+          try:   # VIX rasmi CBOE
+              rows = list(csv.reader(io.StringIO(get('https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv', timeout=40).decode())))
+              ser = []
+              for r in rows[1:]:
+                  try: m_, d_, y_ = r[0].split('/'); ser.append([f'{y_}-{int(m_):02d}-{int(d_):02d}', float(r[4])])
+                  except Exception: continue
+              if ser: PJ['vix'] = ser[-60:]; print('OK    VIX', PJ['vix'][-1])
+          except Exception as e:
+              print('GAGAL VIX', e)
+          ser = fred('DTWEXBGS')   # indeks dolar luas Fed
+          if ser: PJ['usd'] = ser; print('OK    FRED DTWEXBGS', ser[-1])
+          PJ['updated'] = int(time.time())
+          json.dump(PJ, open('data/positioning.json', 'w'))
           PY
 
       - name: Analisis headline dengan AI
@@ -511,8 +555,8 @@ jobs:
               if left <= 24 * 3600: return 3 * 3600 - 300    # 6-24 jam: setiap 3 jam
               return 6 * 3600 - 300                          # > 24 jam: setiap 6 jam
           W = {'trend': 10, 'news': 30, 'yield': 20, 'ai': 35, 'nowcast': 30, 'surprise': 40,     # pemberat robot (tanpa actual & bias manual)
-               'market': 40, 'lead': 30, 'drivers': 15, 'bridge': 15}                            # faktor khas: dikira hanya bila ada data
-          BASE = ('trend', 'news', 'yield', 'ai', 'nowcast', 'surprise')
+               'market': 40, 'lead': 30, 'drivers': 15, 'bridge': 15, 'pos': 20}                            # faktor khas: dikira hanya bila ada data
+          BASE = ('trend', 'news', 'yield', 'ai', 'nowcast', 'surprise', 'pos')
           now = time.time(); H = 3600; D = 86400
           def load(p, d):
               try: return json.load(open(p))
@@ -522,7 +566,7 @@ jobs:
           Y = load('data/yields.json', {})
           old = load('data/signals.json', {}).get('events', {})
           NC = load('data/nowcast.json', {})
-          KJ = load('data/kalshi.json', {}); MJ = load('data/macro.json', {})
+          KJ = load('data/kalshi.json', {}); MJ = load('data/macro.json', {}); PJ = load('data/positioning.json', {})
           def num(v):
               m = re.match(r'^[<>~]?\s*(-?\d*\.?\d+)\s*([KMBT%]?)', str(v or '').strip().replace(',', ''), re.I)
               return float(m.group(1)) * {'K': 1e3, 'M': 1e6, 'B': 1e9, 'T': 1e12}.get(m.group(2).upper(), 1) if m else None
@@ -631,7 +675,7 @@ jobs:
                  "whether the actual outcome will surprise in a USD-positive or USD-negative direction versus the forecast, and "
                  "the likely gold (XAUUSD) reaction at release. Use only the information given (headlines already scored by "
                  "another model, official Fed/BLS/BEA items marked [OFF], yields, and the week's other events). If evidence is "
-                 "thin or mixed, give low confidence. An OFFICIAL NOWCAST line (Cleveland Fed inflation nowcast or Atlanta Fed GDPNow) and a PREDICTION MARKET line (Kalshi crowd probabilities versus the forecast) are strong evidence for the surprise direction; LEADING INDICATORS, DRIVERS and BRIDGE lines are moderate evidence. Return ONLY a JSON array, one object per event: {\"k\": event index, "
+                 "thin or mixed, give low confidence. An OFFICIAL NOWCAST line (Cleveland Fed inflation nowcast or Atlanta Fed GDPNow) and a PREDICTION MARKET line (Kalshi crowd probabilities versus the forecast) are strong evidence for the surprise direction; LEADING INDICATORS, DRIVERS and BRIDGE lines are moderate evidence. POSITIONING (CFTC COT managed money in gold, GLD ETF flows, VIX, dollar index) shows crowded trades: use it mainly for spike/settle/rev, since a crowded long can sell off even on gold-positive data. Return ONLY a JSON array, one object per event: {\"k\": event index, "
                  "\"surprise\": -1..1 (positive = outcome better for USD than forecast: higher for normal indicators, lower for "
                  "'lower is better' indicators, more hawkish than expected for Fed events), \"gold\": -1..1 (positive = gold up), "
                  "\"conf\": 0..1, \"why\": reason in Bahasa Melayu, max 25 words, "
@@ -947,6 +991,36 @@ jobs:
               v = math.tanh((est - f) / 0.06)
               return {'v': v, 'rows': rows, 'txt': f'Anggaran dari CPI{" + PPI" if p else ""} {est:.2f}% → ' +
                       ('hampir sama dengan forecast' if abs(v) < 0.2 else 'berisiko LEBIH TINGGI (sokong USD)' if v > 0 else 'berisiko LEBIH RENDAH (lemahkan USD)')}
+          def pos_fx(ref):
+              # kedudukan pasaran: dana terlalu banyak BUY gold = risiko jual-ambil-untung (gold turun) & sebaliknya
+              d = datetime.fromtimestamp(ref, timezone.utc).date().isoformat()
+              parts, rows, out = [], [], {'v': 0}
+              cot = [r for r in PJ.get('cot', []) if r[0] <= d]
+              if len(cot) >= 26:
+                  net = [(l - s_) / oi * 100 for _, l, s_, oi in cot[-156:] if oi]
+                  cur = net[-1]; p = 100 * sum(1 for x in net if x <= cur) / len(net)
+                  s = math.tanh((p - 50) / 30); parts.append((0.45, s)); out['cot'] = round(p)
+                  tag = 'SESAK BUY' if p >= 80 else 'SESAK SELL' if p <= 20 else 'normal'
+                  rows.append(['Dana besar (COT)', f'net {cur:+.0f}% OI · persentil {p:.0f} ({tag})'])
+              g = [r for r in PJ.get('gld', []) if r[0] <= d]
+              if len(g) >= 21:
+                  ch = (g[-1][1] / g[-21][1] - 1) * 100; s = -math.tanh(ch / 2); parts.append((0.2, s))
+                  rows.append(['Aliran ETF GLD (20 hari)', f'{g[-1][1]:.0f} tan ({ch:+.1f}%) ' + ('masuk' if ch > 0.3 else 'keluar' if ch < -0.3 else 'stabil')])
+              vx = [r for r in PJ.get('vix', []) if r[0] <= d]
+              if len(vx) >= 21:
+                  avg = sum(x for _, x in vx[-21:-1]) / 20; rt = vx[-1][1] / avg; s = -math.tanh((rt - 1) / 0.15); parts.append((0.15, s))
+                  rows.append(['VIX (ketakutan pasaran)', f'{vx[-1][1]:.1f} vs purata 20 hari {avg:.1f}' + (' · risk-off' if rt > 1.15 else ' · tenang' if rt < 0.9 else '')])
+              us = [r for r in PJ.get('usd', []) if r[0] <= d]
+              if len(us) >= 6:
+                  ch = (us[-1][1] / us[-6][1] - 1) * 100; s = math.tanh(ch / 0.8); parts.append((0.2, s))
+                  rows.append(['Indeks dolar (5 hari)', f'{ch:+.2f}% ' + ('USD menguat' if ch > 0.2 else 'USD melemah' if ch < -0.2 else 'mendatar')])
+              if not parts: return None
+              sw = sum(w for w, _ in parts); v = sum(w * s for w, s in parts) / sw * min(1, sw / 0.5)
+              p = out.get('cot'); note = ('Dana sudah sesak BUY gold: data yang sokong gold mungkin beri kenaikan terhad, data yang lawan gold boleh buat jatuh tajam'
+                    if p is not None and p >= 80 else 'Dana sudah sesak SELL gold: data yang sokong gold boleh picu lonjakan tajam (short covering)'
+                    if p is not None and p <= 20 else 'Kedudukan pasaran ' + ('condong tekan gold' if v > 0.1 else 'condong sokong gold' if v < -0.1 else 'seimbang'))
+              out.update({'v': v, 'rows': rows, 'txt': note})
+              return out
           SPECIAL = {'market': market_fx, 'lead': lead_fx, 'drivers': drivers_fx, 'bridge': bridge_fx}
           SPNAME = {'market': 'PREDICTION MARKET (Kalshi)', 'lead': 'LEADING INDICATORS', 'drivers': 'DRIVERS', 'bridge': 'BRIDGE'}
           # ================= REAKSI GOLD AUTOMATIK (Twelve Data XAU/USD, candle 5 minit) =================
@@ -1022,8 +1096,9 @@ jobs:
           reviews = {}
           if todo and (KEY or OAI_KEY):
               yt = (yield_fx(now) or {}).get('txt', 'tiada data yield')
+              px_ = pos_fx(now)
               week = '; '.join(f"{x['title']} ({x['date'][:16]}, F {x.get('forecast') or '-'}, P {x.get('previous') or '-'}" + (f", ACTUAL {ACT[x['id']]['actual']}" if x['id'] in ACT else '') + ')' for x in evs)
-              parts = [f'US Treasury yields: {yt}', f"This week's USD high-impact events: {week}", '']
+              parts = [f'US Treasury yields: {yt}'] + ([f"POSITIONING: {px_['txt']} | " + '; '.join(f'{a}: {b}' for a, b in px_['rows'])] if px_ else []) + [f"This week's USD high-impact events: {week}", '']
               for k, e in enumerate(todo):
                   lines = [f"EVENT {k}: {e['title']} | {e['date']} | released together with: {', '.join(x['title'] for x in evs if x['grp'] == e['grp'] and x['id'] != e['id']) or 'none'} | forecast {e.get('forecast') or '-'} | previous {e.get('previous') or '-'} | "
                            + ('lower is better for USD' if INV.search(e['title']) else 'higher is better for USD')]
@@ -1060,7 +1135,7 @@ jobs:
           for e in evs:
               ref = min(now, e['t']); prev = old.get(e['id'], {})
               rv = reviews.get(e['id']) or prev.get('review')
-              fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'nowcast': nowcast_fx(e), 'surprise': surp_fx(e, ref), 'ai': None}
+              fx = {'trend': trend_fx(e), 'news': news_fx(e, ref), 'yield': yield_fx(ref), 'nowcast': nowcast_fx(e), 'surprise': surp_fx(e, ref), 'ai': None, 'pos': pos_fx(ref)}
               for sk, fn in SPECIAL.items():
                   try: fx[sk] = fn(e)
                   except Exception as ex: fx[sk] = None; print('  faktor', sk, e['title'], 'ralat', ex)
