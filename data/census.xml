@@ -6,8 +6,15 @@
     <link>https://www.census.gov/economic-indicators/</link>
     <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
     <language>en</language>
-    <pubDate>Wed, 09 Dec 2026 16:00:01 -0500</pubDate>
-    <lastBuildDate>Wed, 09 Dec 2026 16:00:01 -0500</lastBuildDate>
+    <pubDate>Thu, 10 Dec 2026 16:00:01 -0500</pubDate>
+    <lastBuildDate>Thu, 10 Dec 2026 16:00:01 -0500</lastBuildDate>
+    <item>
+      <title>Quarterly Services Survey</title>
+      <link>https://www.census.gov/services/index.html</link>
+      <description><![CDATA[U.S. selected services total revenue for the third quarter of 2026, adjusted for seasonal variation but not for price changes, was $6,527.1 billion, an increase of 1.0 percent (+/- 0.4 percent) from the second quarter of 2026 and up 6.5 percent (+/- 0.6 percent) from the third quarter of 2025. The second quarter of 2026 to third quarter of 2026 percentage change was not revised from the advance estimate.<p><br>3rd Qtr 2026: +1.0 % Change<br>2nd Qtr 2026 (r): +2.9 % Change<br></p>]]></description>
+      <guid isPermaLink="false">esbr075</guid>
+      <pubDate>Thu, 10 Dec 2026 10:00:00 -0500</pubDate>
+    </item>
     <item>
       <title>Monthly Wholesale Trade: Sales and Inventories</title>
       <link>https://www.census.gov/wholesale/index.html</link>
@@ -23,17 +30,17 @@
       <pubDate>Tue, 08 Dec 2026 08:30:00 -0500</pubDate>
     </item>
     <item>
-      <title>Quarterly Financial Report</title>
-      <link>https://www.census.gov/econ/qfr/</link>
-      <description><![CDATA[Manufacturing corporations' not seasonally adjusted after-tax profits were $466.8 billion for the third quarter of 2026, up $100.1 (+/- 2.5) billion from second quarter of 2026.<p><br>3rd Qtr 2026: +100.1 Billions of Dollars<br>2nd Qtr 2026 (r): +81.1 Billions of Dollars<br></p>]]></description>
-      <guid isPermaLink="false">qfr_trade</guid>
-      <pubDate>Mon, 07 Dec 2026 10:00:00 -0500</pubDate>
-    </item>
-    <item>
       <title>Quarterly Financial Report - Retail</title>
       <link>https://www.census.gov/econ/qfr/</link>
       <description><![CDATA[Not seasonally adjusted after-tax profits for retail corporations with assets of $50 million and over were $59.5 billion for the third quarter 2026 (the 3 months ending October 31, 2026), down $53.6 (+/- 0.8) billion from second quarter 2026 (the 3 months ending July 31, 2026).<p><br>3rd Qtr 2026: -53.6 Billions of Dollars<br>2nd Qtr 2026 (r): +47.6 Billions of Dollars<br></p>]]></description>
       <guid isPermaLink="false">qfr_retail</guid>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Quarterly Financial Report</title>
+      <link>https://www.census.gov/econ/qfr/</link>
+      <description><![CDATA[Manufacturing corporations' not seasonally adjusted after-tax profits were $466.8 billion for the third quarter of 2026, up $100.1 (+/- 2.5) billion from second quarter of 2026.<p><br>3rd Qtr 2026: +100.1 Billions of Dollars<br>2nd Qtr 2026 (r): +81.1 Billions of Dollars<br></p>]]></description>
+      <guid isPermaLink="false">qfr_trade</guid>
       <pubDate>Mon, 07 Dec 2026 10:00:00 -0500</pubDate>
     </item>
     <item>
@@ -84,13 +91,6 @@
       <description><![CDATA[New orders for manufactured durable goods in October, up seven of the last eight months, increased $0.8 billion or 0.2 percent to $346.7 billion.<p><br>October 2026: +0.2° % Change<br>September 2026 (r): +2.0° % Change<br></p>]]></description>
       <guid isPermaLink="false">durable_goods</guid>
       <pubDate>Wed, 25 Nov 2026 08:30:00 -0500</pubDate>
-    </item>
-    <item>
-      <title>Quarterly Services Survey</title>
-      <link>https://www.census.gov/services/index.html</link>
-      <description><![CDATA[Advance U.S. selected services total revenue for the third quarter of 2026, adjusted for seasonal variation but not for price changes, was $6,531.3 billion, an increase of 1.0 percent (+/- 0.4 percent) from the second quarter of 2026 and up 6.5 percent (+/- 0.6 percent) from the third quarter of 2025.<p><br>3rd Qtr 2026: +1.0 % Change<br>2nd Qtr 2026 (r): +3.0 % Change<br></p>]]></description>
-      <guid isPermaLink="false">esbr075</guid>
-      <pubDate>Thu, 19 Nov 2026 10:00:00 -0500</pubDate>
     </item>
     <item>
       <title>New Residential Construction</title>

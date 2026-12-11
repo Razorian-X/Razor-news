@@ -4,11 +4,39 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4S0T5_1200_L.jpg" length="139752" type="image/jpeg"/>
-      <title>Asia FX: Yen steadies near 161 as dollar firms after Fed hike</title>
-      <pubDate>2026-12-10 05:59:15</pubDate>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
+      <title>Dollar reclaims footing near 21-month high after hawkish Fed hike</title>
+      <pubDate>2026-12-10 23:08:34</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asia-fx-yen-hovers-near-intervention-zone-as-dollar-firms-after-fed-hike-5078107</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM2T177_1200_L.jpg" length="81204" type="image/jpeg"/>
+      <title>Short-dated Treasury yields rise as CPI powers January Fed rate hike bets</title>
+      <pubDate>2026-12-10 13:40:17</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/global-yields-cling-near-multimonth-lows-as-haven-flows-defy-fed-hike-5078455</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/canadian_dollar_coins_M_1440050246.jpg" length="29675" type="image/jpeg"/>
+      <title>Canadian dollar weakens as BoC signals pause</title>
+      <pubDate>2026-12-10 12:12:19</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/canadian-dollar-weakens-as-boc-signals-pause-5079062</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM0Q12I_1200_L.jpg" length="203984" type="image/jpeg"/>
+      <title>RBNZ rate hike to 3% shifts NZD/AUD outlook, Citi says</title>
+      <pubDate>2026-12-10 10:49:00</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/rbnz-rate-hike-to-3-shifts-nzdaud-outlook-citi-says-93CH-5078735</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/7-Eleven_800x533_L_1673420630.jpg" length="42758" type="image/jpeg"/>
+      <title>BofA warns ECB may tighten EUR liquidity with reserve requirement rise</title>
+      <pubDate>2026-12-10 10:35:35</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/bofa-warns-ecb-may-tighten-eur-liquidity-with-reserve-requirement-rise-93CH-5078713</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
@@ -44,34 +72,6 @@
       <pubDate>2026-12-08 14:04:08</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/canadian-dollar-steadies-as-oil-weighs-traders-await-central-bank-rate-decisions-5073860</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
-      <title>U.S. yields edge higher ahead of auction and Fed decision</title>
-      <pubDate>2026-12-08 13:29:32</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/global-bonds-rally-as-rba-pause-and-tech-jitters-fuel-bids-ahead-of-fed-5072724</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPEC3L19Y_M.jpg" length="14550" type="image/jpeg"/>
-      <title>Sterling today: Pound steady as dollar braces for Fed decision</title>
-      <pubDate>2026-12-08 11:20:10</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/sterling-today-pound-steady-as-dollar-braces-for-fed-decision-5073145</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEA6L0EU_M.jpg" length="22246" type="image/jpeg"/>
-      <title>Citi sees USD/JPY intervention likely below 164 level</title>
-      <pubDate>2026-12-08 10:39:03</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/citi-sees-usdjpy-intervention-likely-below-164-level-93CH-5072995</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPEF1N0Y4_M.jpg" length="28291" type="image/jpeg"/>
-      <title>Aussie dollar near 1-yr low after RBA hold; ANZ flags earlier easing risks</title>
-      <pubDate>2026-12-08 04:59:25</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/aussie-dollar-near-1yr-low-after-rba-hold-anz-flags-earlier-easing-risks-5072488</link>
     </item>
   </channel>
 </rss>
