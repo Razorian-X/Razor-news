@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/CryptoBitcoindigital_800x533_L_1641975060.jpg" length="39132" type="image/jpeg"/>
+      <title>Bitcoin in the AI age: How real is the attack vector?</title>
+      <pubDate>2026-12-12 18:21:53</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/bitcoin-in-the-ai-age-how-real-is-the-attack-vector-5083629</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM4O1R6_1200_L.jpg" length="93605" type="image/jpeg"/>
       <title>Dollar pauses below 21-month high yet eyes 7th weekly win</title>
       <pubDate>2026-12-11 14:57:54</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-10 13:40:17</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/global-yields-cling-near-multimonth-lows-as-haven-flows-defy-fed-hike-5078455</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/canadian_dollar_coins_M_1440050246.jpg" length="29675" type="image/jpeg"/>
-      <title>Canadian dollar weakens as BoC signals pause</title>
-      <pubDate>2026-12-10 12:12:19</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/canadian-dollar-weakens-as-boc-signals-pause-5079062</link>
     </item>
   </channel>
 </rss>
