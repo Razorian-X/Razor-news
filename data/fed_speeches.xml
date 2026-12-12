@@ -6,6 +6,14 @@
         <description><![CDATA[Speeches and Testimony of Federal Reserve Officials]]></description>
         <language>en</language>
         <item>
+            <title>Cook, Continuous Improvement in Financial Stability Analysis</title>
+            <link><![CDATA[https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm]]></link>
+            <guid><![CDATA[https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm]]></guid>            
+            <description><![CDATA[Speech At the New York Association for Business Economics, New York, New York]]></description>
+            <category>Speech</category>
+            <pubDate><![CDATA[Fri, 11 Dec 2026 19:15:00 GMT]]></pubDate>    
+        </item>
+        <item>
             <title>Bowman, Supervision and Regulation</title>
             <link><![CDATA[https://www.federalreserve.gov/newsevents/testimony/bowman20261201a.htm]]></link>
             <guid><![CDATA[https://www.federalreserve.gov/newsevents/testimony/bowman20261201a.htm]]></guid>            
@@ -116,14 +124,6 @@
             <description><![CDATA[Speech At the Bangkok Economic Festival, Reinventing Bretton Woods Committee, Bangkok, Thailand]]></description>
             <category>Speech</category>
             <pubDate><![CDATA[Thu, 15 Oct 2026 02:55:00 GMT]]></pubDate>    
-        </item>
-        <item>
-            <title>Waller, The Signaling Value of the Summary of Economic Projections</title>
-            <link><![CDATA[https://www.federalreserve.gov/newsevents/speech/waller20261008a.htm]]></link>
-            <guid><![CDATA[https://www.federalreserve.gov/newsevents/speech/waller20261008a.htm]]></guid>            
-            <description><![CDATA[Speech At the Istanbul Economic Forum, Central Bank of the Republic of T&uuml;rkiye, Istanbul, T&uuml;rkiye]]></description>
-            <category>Speech</category>
-            <pubDate><![CDATA[Thu, 8 Oct 2026 08:30:00 GMT]]></pubDate>    
         </item>
     </channel>
 </rss>
