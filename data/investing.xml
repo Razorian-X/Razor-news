@@ -4,6 +4,20 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEA6K0IO_M.jpg" length="37006" type="image/jpeg"/>
+      <title>Goldman explains how to position in FX for more frequent growth shocks</title>
+      <pubDate>2026-12-13 11:00:00</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/goldman-explains-how-to-position-in-fx-for-more-frequent-growth-shocks-5083915</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEL3E0MJ_L.jpg" length="52002" type="image/jpeg"/>
+      <title>Citi’s post-FOMC FX playbook: 2 currencies to sell against the dollar</title>
+      <pubDate>2026-12-13 10:23:51</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/citis-postfomc-fx-playbook-2-currencies-to-sell-against-the-dollar-5083909</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/CryptoBitcoindigital_800x533_L_1641975060.jpg" length="39132" type="image/jpeg"/>
       <title>Bitcoin in the AI age: How real is the attack vector?</title>
       <pubDate>2026-12-12 18:21:53</pubDate>
@@ -58,20 +72,6 @@
       <pubDate>2026-12-11 10:39:48</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/citi-sees-audusd-falling-further-amid-riskoff-pressures-93CH-5081493</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
-      <title>Dollar reclaims footing near 21-month high after hawkish Fed hike</title>
-      <pubDate>2026-12-10 23:08:34</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asia-fx-yen-hovers-near-intervention-zone-as-dollar-firms-after-fed-hike-5078107</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM2T177_1200_L.jpg" length="81204" type="image/jpeg"/>
-      <title>Short-dated Treasury yields rise as CPI powers January Fed rate hike bets</title>
-      <pubDate>2026-12-10 13:40:17</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/global-yields-cling-near-multimonth-lows-as-haven-flows-defy-fed-hike-5078455</link>
     </item>
   </channel>
 </rss>
