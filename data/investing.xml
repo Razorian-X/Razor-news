@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
+      <title>Asia FX muted as dollar holds near 21-mth high ahead of c.bank-packed week</title>
+      <pubDate>2026-12-14 04:17:42</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asia-fx-muted-as-dollar-holds-near-21mth-high-ahead-of-cbankpacked-week-5084273</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEA6K0IO_M.jpg" length="37006" type="image/jpeg"/>
       <title>Goldman explains how to position in FX for more frequent growth shocks</title>
       <pubDate>2026-12-13 11:00:00</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-11 13:02:24</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/global-bonds-surge-as-ai-financing-rout-sends-investors-fleeing-tech-5081097</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/australian_dollar_coins_M_1440050267.jpg" length="18011" type="image/jpeg"/>
-      <title>Citi sees AUD/USD falling further amid risk-off pressures</title>
-      <pubDate>2026-12-11 10:39:48</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/citi-sees-audusd-falling-further-amid-riskoff-pressures-93CH-5081493</link>
     </item>
   </channel>
 </rss>
