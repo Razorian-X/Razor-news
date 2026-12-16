@@ -12,6 +12,14 @@
       <link>https://www.atlantafed.org</link>
     </image>
     <item>
+      <title>Latest Fourth-Quarter GDP Growth Estimate 1.7 Percent</title>
+      <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
+      <pubDate>Wed, 16 Dec 2026 10:52:00 EST</pubDate>
+      <description>The GDPNow model estimate for real GDP growth (seasonally adjusted annual rate) in the fourth quarter of 2026 is 1.7 percent on December 16, up from 1.5 percent on December 9. After recent releases from the US Census Bureau, the US Bureau of Labor Statistics, the US Bureau of the Fiscal Service, and the Federal Reserve Board of Governors, the nowcast of fourth-quarter real government expenditures growth increased from 1.4 percent to 2.2 percent.
+The next GDPNow update is  Thursday, December 17. Please see the "Release Dates" tab for a list of upcoming releases.</description>
+      <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=53473c97b9a9447d98dcd2ed5f105a7a</guid>
+    </item>
+    <item>
       <title>Latest Fourth-Quarter GDP Growth Estimate 1.5 Percent</title>
       <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
       <pubDate>Wed, 09 Dec 2026 10:47:00 EST</pubDate>
@@ -125,15 +133,6 @@ The next GDPNow update is  Tuesday, October 27. Please see the "Release Dates" t
 
 The next GDPNow update is  Tuesday, October 20. Please see the "Release Dates" tab for a list of upcoming releases.</description>
       <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=d0a2bbd18265412eb22ceba10fab82e4</guid>
-    </item>
-    <item>
-      <title>Latest Third-Quarter GDP Growth Estimate 3.6 Percent</title>
-      <link>https://www.atlantafed.org/research-and-data/data/gdpnow</link>
-      <pubDate>Thu, 08 Oct 2026 10:57:00 EST</pubDate>
-      <description> The GDPNow model estimate for real GDP growth (seasonally adjusted annual rate) in the third quarter of 2026 is 3.6 percent on October 8, down from 3.7 percent on October 6. After this morning’s wholesale trade report from the US Census Bureau, the nowcast of the contribution of inventory investment to third-quarter real GDP growth decreased from 2.07 percentage points to 1.98 percentage points.
-
-The next GDPNow update is  Thursday, October 15. Please see the "Release Dates" tab for a list of upcoming releases.</description>
-      <guid>https://www.atlantafed.org/research-and-data/data/gdpnow?item=31fe16898ffe42fb82ec40d7945b86ac</guid>
     </item>
   </channel>
 </rss>
