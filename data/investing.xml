@@ -4,6 +4,20 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
+      <title>U.S. yields hit 1-week highs as Fed hawks, ECB hike fuel prolonged inflation fear</title>
+      <pubDate>2026-12-17 14:26:14</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/euro-yields-hold-steady-ahead-of-expected-ecb-boe-rate-hikes-5091906</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/trkd-images/LYNXNPEMBG1H5_L.jpg" length="49719" type="image/jpeg"/>
+      <title>Crypto thefts double to $10 billion in 2026 after record Binance heist, researchers say</title>
+      <pubDate>2026-12-17 14:26:04</pubDate>
+      <author>Reuters</author>
+      <link>https://www.investing.com/news/forex-news/crypto-thefts-double-to-10-billion-in-2026-after-record-binance-heist-researchers-say-5092916</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXNPEM9S2I6_1200_L.jpg" length="115205" type="image/jpeg"/>
       <title>Dollar holds near 21-month high; Euro, pound at 18-month lows before rate calls</title>
       <pubDate>2026-12-17 10:25:37</pubDate>
@@ -16,13 +30,6 @@
       <pubDate>2026-12-17 09:42:25</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/citi-sees-usdjpy-falling-to-145-by-end-of-2027-93CH-5091958</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEA81119_M.jpg" length="23741" type="image/jpeg"/>
-      <title>Euro yields hold steady ahead of expected ECB, BoE rate hikes</title>
-      <pubDate>2026-12-17 09:12:10</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/euro-yields-hold-steady-ahead-of-expected-ecb-boe-rate-hikes-5091906</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEA5T0DN_M.jpg" length="24667" type="image/jpeg"/>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-15 20:45:00</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asia-fx-weakens-as-yuan-falls-on-soft-data-dollar-hits-21mth-high-5086371</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPED8A18G_M.jpg" length="23751" type="image/jpeg"/>
-      <title>Canadian dollar ticks up as greenback dips on mixed U.S. producer inflation data</title>
-      <pubDate>2026-12-15 18:53:41</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/canadian-dollar-ticks-up-as-greenback-dips-on-mixed-us-producer-inflation-data-5088074</link>
     </item>
   </channel>
 </rss>
