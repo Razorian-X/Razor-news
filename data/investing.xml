@@ -4,6 +4,20 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXNPEM9S2I6_1200_L.jpg" length="115205" type="image/jpeg"/>
+      <title>Dollar rally halts amid surge in stocks; euro, pound rise after rate decisions</title>
+      <pubDate>2026-12-17 22:00:33</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/dollar-steadies-near-21mth-high-asia-fx-flat-as-cbank-meetings-loom-5091601</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEE3G1OZ_M.jpg" length="22427" type="image/jpeg"/>
+      <title>Canadian dollar set for best day in over two weeks as greenback halts rally</title>
+      <pubDate>2026-12-17 19:49:18</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/canadian-dollar-set-for-best-day-in-over-two-weeks-as-greenback-halts-rally-5093359</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
       <title>U.S. yields hit 1-week highs as Fed hawks, ECB hike fuel prolonged inflation fear</title>
       <pubDate>2026-12-17 14:26:14</pubDate>
@@ -16,13 +30,6 @@
       <pubDate>2026-12-17 14:26:04</pubDate>
       <author>Reuters</author>
       <link>https://www.investing.com/news/forex-news/crypto-thefts-double-to-10-billion-in-2026-after-record-binance-heist-researchers-say-5092916</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXNPEM9S2I6_1200_L.jpg" length="115205" type="image/jpeg"/>
-      <title>Dollar holds near 21-month high; Euro, pound at 18-month lows before rate calls</title>
-      <pubDate>2026-12-17 10:25:37</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/dollar-steadies-near-21mth-high-asia-fx-flat-as-cbank-meetings-loom-5091601</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/LYNXNPEC201VF_M.jpg" length="31374" type="image/jpeg"/>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-16 10:35:22</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/citi-sees-nzdjpy-falling-below-80-in-coming-months-93CH-5089423</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEE650J2_M.jpg" length="22809" type="image/jpeg"/>
-      <title>Dollar halts relentless rally after mixed U.S. producer inflation report</title>
-      <pubDate>2026-12-15 20:45:00</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asia-fx-weakens-as-yuan-falls-on-soft-data-dollar-hits-21mth-high-5086371</link>
     </item>
   </channel>
 </rss>
