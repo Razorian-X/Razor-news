@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXNPEM9S2I6_1200_L.jpg" length="115205" type="image/jpeg"/>
+      <title>Dollar steadies near 21-mth high, Asia FX flat as c.bank meetings loom</title>
+      <pubDate>2026-12-17 04:44:16</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/dollar-steadies-near-21mth-high-asia-fx-flat-as-cbank-meetings-loom-5091601</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEA5T0DN_M.jpg" length="24667" type="image/jpeg"/>
       <title>Dollar jumps amid elevated Fed rate hike expectations, weighs on euro and sterling</title>
       <pubDate>2026-12-16 20:49:22</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-15 10:44:48</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/goldman-sachs-holds-eurusd-forecast-at-108-sees-no-reversal-ahead-93CH-5086913</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEB2I0SI_M.jpg" length="27022" type="image/jpeg"/>
-      <title>Citi sees further yen strength against the Australian dollar</title>
-      <pubDate>2026-12-15 10:19:48</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/citi-sees-further-yen-strength-against-the-australian-dollar-93CH-5086896</link>
     </item>
   </channel>
 </rss>
