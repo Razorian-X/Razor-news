@@ -6,8 +6,15 @@
     <link>https://www.census.gov/economic-indicators/</link>
     <description>Key National Economic Indicators Published by the U.S. Census Bureau</description>
     <language>en</language>
-    <pubDate>Wed, 16 Dec 2026 16:00:02 -0500</pubDate>
-    <lastBuildDate>Wed, 16 Dec 2026 16:00:02 -0500</lastBuildDate>
+    <pubDate>Thu, 17 Dec 2026 08:30:05 -0500</pubDate>
+    <lastBuildDate>Thu, 17 Dec 2026 08:30:05 -0500</lastBuildDate>
+    <item>
+      <title>New Residential Construction</title>
+      <link>https://www.census.gov/construction/nrc/index.html</link>
+      <description><![CDATA[Privately-owned housing starts in November 2026 were at a seasonally adjusted annual rate of 1,191,000.  This is 7.1 percent (+/- 12.6%)* below the revised October 2026 estimate of 1,282,000.<p><br>November 2026: -7.1* % Change<br>October 2026 (r): +7.1* % Change<br></p>]]></description>
+      <guid isPermaLink="false">housing_starts</guid>
+      <pubDate>Thu, 17 Dec 2026 08:30:00 -0500</pubDate>
+    </item>
     <item>
       <title>Manufacturing and Trade Inventories and Sales</title>
       <link>https://www.census.gov/mtis/index.html</link>
@@ -112,13 +119,6 @@
       <description><![CDATA[New orders for manufactured durable goods in October, up seven of the last eight months, increased $0.8 billion or 0.2 percent to $346.7 billion.<p><br>October 2026: +0.2° % Change<br>September 2026 (r): +2.0° % Change<br></p>]]></description>
       <guid isPermaLink="false">durable_goods</guid>
       <pubDate>Wed, 25 Nov 2026 08:30:00 -0500</pubDate>
-    </item>
-    <item>
-      <title>New Residential Construction</title>
-      <link>https://www.census.gov/construction/nrc/index.html</link>
-      <description><![CDATA[Privately-owned housing starts in October 2026 were at a seasonally adjusted annual rate of 1,309,000.  This is 9.9 percent (+/- 16.8%)* above the revised September 2026 estimate of 1,191,000.<p><br>October 2026: +9.9* % Change<br>September 2026 (r): -7.0* % Change<br></p>]]></description>
-      <guid isPermaLink="false">housing_starts</guid>
-      <pubDate>Wed, 18 Nov 2026 08:30:00 -0500</pubDate>
     </item>
     <item>
       <title>Rental Vacancy Rate</title>
