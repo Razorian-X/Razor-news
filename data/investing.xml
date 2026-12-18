@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM0J0QL_1200_L.jpg" length="66300" type="image/jpeg"/>
+      <title>Asia FX: Yen holds gains after BOJ hike as dollar eyes eighth weekly advance</title>
+      <pubDate>2026-12-18 04:06:25</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asia-fx-yen-holds-gains-after-boj-hike-as-dollar-eyes-eighth-weekly-advance-5094170</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXNPEM9S2I6_1200_L.jpg" length="115205" type="image/jpeg"/>
       <title>Dollar rally halts amid surge in stocks; euro, pound rise after rate decisions</title>
       <pubDate>2026-12-17 22:00:33</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-16 13:21:31</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/euro-yields-steady-before-ecb-hike-as-ai-rout-counters-us-inflation-sting-5089301</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5M0QV_1200_L.jpg" length="121323" type="image/jpeg"/>
-      <title>Citi sees NZD/JPY falling below ¥80 in coming months</title>
-      <pubDate>2026-12-16 10:35:22</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/citi-sees-nzdjpy-falling-below-80-in-coming-months-93CH-5089423</link>
     </item>
   </channel>
 </rss>
