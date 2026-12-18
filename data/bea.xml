@@ -4,8 +4,8 @@
     <title>U.S. Bureau of Economic Analysis</title>
     <link>https://www.bea.gov</link>
     <description>U.S. Bureau of Economic Analysis</description>
-    <pubDate>Thu, 10 Dec 2026 08:30:00 EST</pubDate>
-    <lastBuildDate>Thu, 10 Dec 2026 08:30:00 EST</lastBuildDate>
+    <pubDate>Fri, 18 Dec 2026 08:30:00 EST</pubDate>
+    <lastBuildDate>Fri, 18 Dec 2026 08:30:00 EST</lastBuildDate>
     <image>
       <url>https://www.bea.gov/favicon.ico</url>
       <title>BEA - Bureau of Economic Analysis</title>
@@ -15,6 +15,42 @@
     </image>
     <language>en-us</language>
     <ttl>17</ttl>
+    <item name="U.S. International Transactions and Investment Position">
+      <dbId>105</dbId>
+      <title>U.S. International Transactions and Investment Position, 3rd Quarter 2026</title>
+      <link>https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026</link>
+      <guid isPermaLink="true">https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026</guid>
+      <description><![CDATA[<p>The U.S. current-account deficit resulting from international economic transactions widened by $101.5 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter.</p><p>The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).</p>]]></description>
+      <data>
+        <main>
+          <current>
+            <infoDate>Q3 2026</infoDate>
+            <percentChange>-$361.4 B</percentChange>
+            <rateChange>
+            </rateChange>
+          </current>
+          <previous>
+            <infoDate>Q2 2026</infoDate>
+            <percentChange>-$260.0 B</percentChange>
+          </previous>
+        </main>
+        <supplemental name="International Investment Position">
+          <current>
+            <position>End of Q3 2026: -$23.18 T</position>
+          </current>
+          <previous>
+            <position>End of Q2 2026: -$22.43 T</position>
+          </previous>
+        </supplemental>
+      </data>
+      <NextReleaseDate>March 24, 2027</NextReleaseDate>
+      <unitsOfMeasure>BLN$</unitsOfMeasure>
+      <changeUnit>PCT</changeUnit>
+      <linkHistoric>https://apps.bea.gov/histdata/</linkHistoric>
+      <linkArchive>https://www.bea.gov/news/archive</linkArchive>
+      <pdf>https://www.bea.gov/sites/default/files/2026-12/ita-iip326.pdf</pdf>
+      <pubDate>Fri, 18 Dec 2026 08:30:00 EST</pubDate>
+    </item>
     <item name="Real Personal Consumption Expenditures by State and Real Personal Income by State">
       <dbId>
       </dbId>
@@ -265,43 +301,6 @@
       <linkArchive>https://www.bea.gov/news/archive</linkArchive>
       <pdf>https://www.bea.gov/sites/default/files/2026-10/pi0926.pdf</pdf>
       <pubDate>Thu, 29 Oct 2026 08:30:00 EDT</pubDate>
-    </item>
-    <item name="U.S. International Transactions and Investment Position">
-      <dbId>105</dbId>
-      <title>U.S. International Transactions and Investment Position, 2nd Quarter 2026</title>
-      <link>https://bea.gov/news/2026/us-international-transactions-and-investment-position-2nd-quarter-2026</link>
-      <guid isPermaLink="true">https://bea.gov/news/2026/us-international-transactions-and-investment-position-2nd-quarter-2026</guid>
-      <description><![CDATA[<p>The U.S. current-account deficit resulting from international economic transactions widened by $33.4 billion, or 15.7 percent, to $246.0 billion in the second quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised first-quarter deficit was $212.6 billion. The second-quarter deficit was 3.0 percent of current-dollar gross domestic product, up from 2.7 percent in the first quarter.</p>
-      <p>The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was &ndash;$22.42 trillion at the end of the second quarter of 2026. Assets totaled $46.97 trillion, and liabilities totaled $69.39 trillion. At the end of the first quarter of 2026, the net investment position was &ndash;$21.27 trillion (revised).</p>]]></description>
-      <data>
-        <main>
-          <current>
-            <infoDate>Q2 2026</infoDate>
-            <percentChange>-$246.0 B</percentChange>
-            <rateChange>
-            </rateChange>
-          </current>
-          <previous>
-            <infoDate>Q1 2026</infoDate>
-            <percentChange>-$212.6 B</percentChange>
-          </previous>
-        </main>
-        <supplemental name="International Investment Position">
-          <current>
-            <position>End of Q2 2026: -$22.42 T</position>
-          </current>
-          <previous>
-            <position>End of Q1 2026: -$21.27 T</position>
-          </previous>
-        </supplemental>
-      </data>
-      <NextReleaseDate>December 18, 2026</NextReleaseDate>
-      <unitsOfMeasure>BLN$</unitsOfMeasure>
-      <changeUnit>PCT</changeUnit>
-      <linkHistoric>https://apps.bea.gov/histdata/</linkHistoric>
-      <linkArchive>https://www.bea.gov/news/archive</linkArchive>
-      <pdf>https://www.bea.gov/sites/default/files/2026-09/ita-iip226.pdf</pdf>
-      <pubDate>Thu, 24 Sep 2026 08:30:00 EDT</pubDate>
     </item>
     <item name="Personal Income and Outlays">
       <dbId>100</dbId>

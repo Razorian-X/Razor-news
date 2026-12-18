@@ -6,6 +6,14 @@
         <description><![CDATA[Speeches and Testimony of Federal Reserve Officials]]></description>
         <language>en</language>
         <item>
+            <title>Bowman, Opening Remarks</title>
+            <link><![CDATA[https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm]]></link>
+            <guid><![CDATA[https://www.federalreserve.gov/newsevents/speech/bowman20261218a.htm]]></guid>            
+            <description><![CDATA[Speech At the Policy Roundtable: A Discussion with Federal and State  Financial Regulators and Industry Leaders, Little Rock, Arkansas ]]></description>
+            <category>Speech</category>
+            <pubDate><![CDATA[Fri, 18 Dec 2026 16:00:00 GMT]]></pubDate>    
+        </item>
+        <item>
             <title>Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy</title>
             <link><![CDATA[https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm]]></link>
             <guid><![CDATA[https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm]]></guid>            
@@ -116,14 +124,6 @@
             <description><![CDATA[Speech At the University of California, San Diego Economic Roundtable, San Diego, California]]></description>
             <category>Speech</category>
             <pubDate><![CDATA[Sat, 14 Nov 2026 00:00:00 GMT]]></pubDate>    
-        </item>
-        <item>
-            <title>Barr, American Inequality and the Future of AI </title>
-            <link><![CDATA[https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm]]></link>
-            <guid><![CDATA[https://www.federalreserve.gov/newsevents/speech/barr20261112a.htm]]></guid>            
-            <description><![CDATA[Speech At Yale University, New Haven, Connecticut]]></description>
-            <category>Speech</category>
-            <pubDate><![CDATA[Thu, 12 Nov 2026 15:00:00 GMT]]></pubDate>    
         </item>
     </channel>
 </rss>
