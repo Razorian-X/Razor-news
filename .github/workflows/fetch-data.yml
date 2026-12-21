@@ -1172,17 +1172,21 @@ jobs:
           json.dump(HJ, open('data/history.json', 'w'), ensure_ascii=False)
           print('history.json:', len(HEV), 'event dalam arkib')
           # ---------- rekod ketepatan: setiap jenis news & setiap faktor (untuk paparan dan kalibrasi nanti) ----------
-          types, facs = {}, {}
+          types, facs, MV = {}, {}, {}
           for r in HEV.values():
               dr = r.get('dir')
               if dr is None: continue
-              tp = types.setdefault(re.sub(r'\s+', ' ', r['title']).strip(), {'n': 0, 'hit': 0, 'unc': 0, 'flat': 0})
+              tp_key = re.sub(r'\s+', ' ', r['title']).strip()
+              tp = types.setdefault(tp_key, {'n': 0, 'hit': 0, 'unc': 0, 'flat': 0})
               if not r.get('d'): tp['unc'] += 1
               elif dr == 0: tp['flat'] += 1
               else: tp['n'] += 1; tp['hit'] += int(r['d'] == dr)
+              if r.get('p0') and r.get('p30'): MV.setdefault(tp_key, []).append(abs(r['p30'] - r['p0']))   # pergerakan $ 30 minit
               for k, v in (r.get('fx') or {}).items():
                   if dr == 0 or abs(v) < 0.05: continue
                   fc_ = facs.setdefault(k, {'n': 0, 'hit': 0}); fc_['n'] += 1; fc_['hit'] += int((-1 if v > 0 else 1) == dr)
+          for k_, xs in MV.items():
+              xs.sort(); types[k_]['mv'] = round(xs[len(xs) // 2], 2); types[k_]['mvn'] = len(xs)   # median pergerakan $ & bilangan rekod
           json.dump({'updated': int(now), 'types': types, 'factors': facs}, open('data/calib.json', 'w'), ensure_ascii=False)
           print('calib.json:', sum(t['n'] for t in types.values()), 'signal berarah dinilai')
           for v in out.values():
