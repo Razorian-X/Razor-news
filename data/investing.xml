@@ -4,11 +4,18 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5E0UA_1200_L.jpg" length="105111" type="image/jpeg"/>
-      <title>Asian currencies mixed as won leads gains; dollar firms</title>
-      <pubDate>2026-12-21 08:12:48</pubDate>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
+      <title>U.S. dollar weakens amid increased risk appetite, upcoming inflation data</title>
+      <pubDate>2026-12-21 14:10:05</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-korean-won-remains-under-pressure-5097459</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXNPEC3D0KS_M.jpg" length="36117" type="image/jpeg"/>
+      <title>Sterling today: Pound edges up as dollar eases into holiday week</title>
+      <pubDate>2026-12-21 10:42:09</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/sterling-today-pound-edges-up-as-dollar-eases-into-holiday-week-5097738</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM0J0QL_1200_L.jpg" length="66300" type="image/jpeg"/>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-16 20:49:22</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asia-fx-weakens-as-dollar-holds-at-21mth-peak-on-rate-hike-bets-5088908</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/USDollars_800x533_L_1748462698.jpg" length="64705" type="image/jpeg"/>
-      <title>Deutsche Bank sees near-term dollar pullback despite bullish 2027 outlook</title>
-      <pubDate>2026-12-16 19:53:48</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/deutsche-bank-sees-nearterm-dollar-pullback-despite-bullish-2027-outlook-93CH-5090809</link>
     </item>
   </channel>
 </rss>
