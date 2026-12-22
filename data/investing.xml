@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4S0T5_1200_L.jpg" length="139752" type="image/jpeg"/>
+      <title>Asian FX steadies as dollar awaits U.S. inflation data, won pares rally</title>
+      <pubDate>2026-12-22 05:41:44</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-holds-near-21month-high-won-reverses-gains-5099481</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
       <title>Dollar pauses relentless rally after longest weekly win streak since November 2024</title>
       <pubDate>2026-12-21 20:46:01</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-17 14:26:04</pubDate>
       <author>Reuters</author>
       <link>https://www.investing.com/news/forex-news/crypto-thefts-double-to-10-billion-in-2026-after-record-binance-heist-researchers-say-5092916</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPEC201VF_M.jpg" length="31374" type="image/jpeg"/>
-      <title>Citi sees USD/JPY falling to ¥145 by end of 2027</title>
-      <pubDate>2026-12-17 09:42:25</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/citi-sees-usdjpy-falling-to-145-by-end-of-2027-93CH-5091958</link>
     </item>
   </channel>
 </rss>
