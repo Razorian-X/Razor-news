@@ -4,11 +4,32 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM0Q1A2_1200_L.jpg" length="222637" type="image/jpeg"/>
+      <title>Latin American currencies mixed as inflation pressures persist</title>
+      <pubDate>2026-12-23 16:03:48</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/latin-american-currencies-mixed-as-inflation-pressures-persist-93CH-5102601</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXNPEM9S2I6_1200_L.jpg" length="115205" type="image/jpeg"/>
+      <title>How Citi sees the U.S. dollar trading next</title>
+      <pubDate>2026-12-23 15:06:18</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/how-citi-sees-the-us-dollar-trading-next-5102550</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM540RW_1200_L.jpg" length="124149" type="image/jpeg"/>
-      <title>Asian currencies retreat as dollar firms ahead of U.S. inflation data</title>
-      <pubDate>2026-12-23 08:49:38</pubDate>
+      <title>U.S. dollar firms after hotter-than-expected inflation data</title>
+      <pubDate>2026-12-23 14:39:52</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asian-fx-mostly-steady-as-dollar-holds-near-21month-high-ahead-of-us-inflation-5101948</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPED5S049_M.jpg" length="20911" type="image/jpeg"/>
+      <title>Sterling today: Pound slips as dollar firms before U.S. inflation data</title>
+      <pubDate>2026-12-23 10:01:16</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/sterling-today-pound-slips-as-dollar-firms-before-us-inflation-data-5102060</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM5713J_1200_L.jpg" length="142590" type="image/jpeg"/>
@@ -51,27 +72,6 @@
       <pubDate>2026-12-22 09:20:35</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/bank-of-america-flags-a-potential-rebound-in-the-eurusd-93CH-5099768</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM3M02B_L.jpg" length="53061" type="image/jpeg"/>
-      <title>Dollar pauses relentless rally after longest weekly win streak since November 2024</title>
-      <pubDate>2026-12-21 20:46:01</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-retreats-korean-won-remains-under-pressure-5097459</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/money_USD_CAN_b._M_1440048276.jpg" length="32814" type="image/jpeg"/>
-      <title>Loonie kicks off the week on a positive note amid dip in the U.S. dollar</title>
-      <pubDate>2026-12-21 19:45:47</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/loonie-kicks-off-the-week-on-a-positive-note-amid-dip-in-the-us-dollar-5098757</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPEC3D0KS_M.jpg" length="36117" type="image/jpeg"/>
-      <title>Sterling today: Pound edges up as dollar eases into holiday week</title>
-      <pubDate>2026-12-21 10:42:09</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/sterling-today-pound-edges-up-as-dollar-eases-into-holiday-week-5097738</link>
     </item>
   </channel>
 </rss>

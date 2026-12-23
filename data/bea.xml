@@ -4,8 +4,8 @@
     <title>U.S. Bureau of Economic Analysis</title>
     <link>https://www.bea.gov</link>
     <description>U.S. Bureau of Economic Analysis</description>
-    <pubDate>Fri, 18 Dec 2026 08:30:00 EST</pubDate>
-    <lastBuildDate>Fri, 18 Dec 2026 08:30:00 EST</lastBuildDate>
+    <pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate>
+    <lastBuildDate>Wed, 23 Dec 2026 08:30:00 EST</lastBuildDate>
     <image>
       <url>https://www.bea.gov/favicon.ico</url>
       <title>BEA - Bureau of Economic Analysis</title>
@@ -15,12 +15,75 @@
     </image>
     <language>en-us</language>
     <ttl>17</ttl>
+	 <item name="Personal Income and Outlays">
+      <dbId>100</dbId>
+      <title>Personal Income and Outlays, November 2026</title>
+      <link>https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026</link>
+      <guid isPermaLink="true">https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026</guid>
+	<description><![CDATA[ <p>Personal income increased $94.3 billion (0.3 percent at a monthly rate) in November, according to estimates released today by the U.S. Bureau of Economic Analysis (BEA). Disposable personal income (DPI)-personal income less personal current taxes-increased $85.6 billion (0.3 percent), and personal consumption expenditures (PCE) increased $89.2 billion (0.4 percent). Personal outlays-the sum of PCE, personal interest payments, and personal current transfer payments-increased $96.0 billion in November. Personal saving was $1.04 trillion, and the personal saving rate-personal saving as a percentage of DPI-was 4.2 percent.</p> ]]></description>
+      <data>
+        <main>
+          <current>
+            <infoDate>November 2026</infoDate>
+            <percentChange>+0.3</percentChange>
+            <rateChange>
+            </rateChange>
+          </current>
+          <previous>
+            <infoDate>October 2026</infoDate>
+            <percentChange>+0.8</percentChange>
+          </previous>
+        </main>
+        <supplemental name="Personal Consumption Expenditures">
+          <current>
+            <percentChange>0.4</percentChange>
+            <rateChange>89.2</rateChange>
+          </current>
+        </supplemental>
+      </data>
+      <NextReleaseDate>January 28, 2027</NextReleaseDate>
+      <unitsOfMeasure>BLN$</unitsOfMeasure>
+      <changeUnit>PCT</changeUnit>
+      <linkHistoric>https://apps.bea.gov/histdata/</linkHistoric>
+      <linkArchive>https://www.bea.gov/news/archive</linkArchive>
+      <pdf>https://www.bea.gov/sites/default/files/2026-12/pi1126.pdf</pdf>
+      <pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate>
+    </item>
+    <item name="GDP">
+      <dbId>101</dbId>
+      <title>GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026</title>
+      <link>https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd</link>
+      <guid isPermaLink="true">https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd</guid>
+      <description><![CDATA[<p>Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the third estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending, and government spending that were partly offset by a decrease in exports. Imports, which are a subtraction in the calculation of GDP, increased.  </p><p>At the state level, real GDP ranged from an 8.8 percent increase in North Dakota to a 1.3 percent increase in Kansas.</p>]]></description>
+      <vintage>3rd</vintage>
+      <data>
+        <main>
+          <current>
+            <infoDate>Q3 2026</infoDate>
+            <percentChange>+4.3</percentChange>
+            <rateChange>
+            </rateChange>
+          </current>
+          <previous>
+            <infoDate>Q2 2026</infoDate>
+            <percentChange>+2.2</percentChange>
+          </previous>
+        </main>
+      </data>
+      <NextReleaseDate>January 28, 2027</NextReleaseDate>
+      <unitsOfMeasure>BLN$</unitsOfMeasure>
+      <changeUnit>PCT</changeUnit>
+      <linkHistoric>https://apps.bea.gov/histdata/</linkHistoric>
+      <linkArchive>https://www.bea.gov/news/archive</linkArchive>
+      <pdf>https://www.bea.gov/sites/default/files/2026-12/gdp3q26-3rd.pdf</pdf>
+      <pubDate>Wed, 23 Dec 2026 08:30:00 EST</pubDate>
+    </item>
     <item name="U.S. International Transactions and Investment Position">
       <dbId>105</dbId>
       <title>U.S. International Transactions and Investment Position, 3rd Quarter 2026</title>
       <link>https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026</link>
       <guid isPermaLink="true">https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-3rd-quarter-2026</guid>
-      <description><![CDATA[<p>The U.S. current-account deficit resulting from international economic transactions widened by $101.4 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter.</p><p>The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).</p>]]></description>
+      <description><![CDATA[<p>The U.S. current-account deficit resulting from international economic transactions widened by $101.5 billion, or 39.0 percent, to $361.4 billion in the third quarter of 2026, according to statistics released today by the U.S. Bureau of Economic Analysis. The revised second-quarter deficit was $260.0 billion. The third-quarter deficit was 4.4 percent of current-dollar gross domestic product, up from 3.2 percent in the second quarter.</p><p>The U.S. net international investment position, the difference between U.S. residents' foreign financial assets and liabilities, was -$23.18 trillion at the end of the third quarter of 2026. Assets totaled $47.27 trillion, and liabilities totaled $70.45 trillion. At the end of the second quarter of 2026, the net investment position was -$22.43 trillion (revised).</p>]]></description>
       <data>
         <main>
           <current>
@@ -141,35 +204,6 @@
       <linkArchive>https://www.bea.gov/news/archive</linkArchive>
       <pdf>https://www.bea.gov/sites/default/files/2026-12/lagdppi1226.pdf</pdf>
       <pubDate>Wed, 02 Dec 2026 08:30:00 EST</pubDate>
-    </item>
-    <item name="GDP">
-      <dbId>101</dbId>
-      <title>GDP, (Second Estimate) and Corporate Profits, 3rd Quarter 2026</title>
-      <link>https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026</link>
-      <guid isPermaLink="true">https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026</guid>
-      <description><![CDATA[<p>Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third quarter of 2026 (July, August, and September), according to the second estimate released today by the U.S. Bureau of Economic Analysis (BEA). In the second quarter, real GDP increased 2.2 percent. The contributors to the increase in real GDP in the third quarter were increases in investment, consumer spending, and government spending that were partly offset by a decrease in exports. Imports, which are a subtraction in the calculation of GDP, increased.</p>]]></description>
-      <vintage>2nd</vintage>
-      <data>
-        <main>
-          <current>
-            <infoDate>Q3 2026</infoDate>
-            <percentChange>+4.3</percentChange>
-            <rateChange>
-            </rateChange>
-          </current>
-          <previous>
-            <infoDate>Q2 2026</infoDate>
-            <percentChange>+2.2</percentChange>
-          </previous>
-        </main>
-      </data>
-      <NextReleaseDate>December 23, 2026</NextReleaseDate>
-      <unitsOfMeasure>BLN$</unitsOfMeasure>
-      <changeUnit>PCT</changeUnit>
-      <linkHistoric>https://apps.bea.gov/histdata/</linkHistoric>
-      <linkArchive>https://www.bea.gov/news/archive</linkArchive>
-      <pdf>https://www.bea.gov/sites/default/files/2026-11/gdp3q26-2nd.pdf</pdf>
-      <pubDate>Wed, 25 Nov 2026 08:30:00 EST</pubDate>
     </item>
     <item name="Personal Income and Outlays">
       <dbId>100</dbId>
