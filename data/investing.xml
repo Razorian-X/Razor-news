@@ -4,6 +4,20 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM540RW_1200_L.jpg" length="124149" type="image/jpeg"/>
+      <title>Asian currencies retreat as dollar firms ahead of U.S. inflation data</title>
+      <pubDate>2026-12-23 08:49:38</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-fx-mostly-steady-as-dollar-holds-near-21month-high-ahead-of-us-inflation-5101948</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5713J_1200_L.jpg" length="142590" type="image/jpeg"/>
+      <title>Australia’s Perpetual faces KKR court action over scrapped A$2.18 billion deal</title>
+      <pubDate>2026-12-23 06:49:20</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/australias-perpetual-faces-kkr-court-action-over-scrapped-a218-billion-deal-5101973</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMBL1O4_L.jpg" length="94197" type="image/jpeg"/>
       <title>Bitcoin rises 6% to $47,580</title>
       <pubDate>2026-12-22 22:12:25</pubDate>
@@ -58,20 +72,6 @@
       <pubDate>2026-12-21 10:42:09</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/sterling-today-pound-edges-up-as-dollar-eases-into-holiday-week-5097738</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM0J0QL_1200_L.jpg" length="66300" type="image/jpeg"/>
-      <title>Dollar reigns supreme in week marked by Europe, UK, and Japan rate decisions</title>
-      <pubDate>2026-12-18 21:56:48</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asia-fx-yen-holds-gains-after-boj-hike-as-dollar-eyes-eighth-weekly-advance-5094170</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/canada_M_1440050251.jpg" length="28434" type="image/jpeg"/>
-      <title>Loonie rises on better-than-expected retail sales, but set for a weekly loss</title>
-      <pubDate>2026-12-18 20:18:14</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/loonie-rises-on-betterthanexpected-retail-sales-but-set-for-a-weekly-loss-5095545</link>
     </item>
   </channel>
 </rss>
