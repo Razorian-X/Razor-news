@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM3R0Z9_1200_L.jpg" length="155694" type="image/jpeg"/>
+      <title>Yuan leads gains as trade truce lifts mood; dollar holds firm on sticky inflation</title>
+      <pubDate>2026-12-24 10:26:00</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-gain-as-dollar-retreats-after-us-inflation-data-won-yuan-lead-5103658</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM540RW_1200_L.jpg" length="124149" type="image/jpeg"/>
       <title>U.S. dollar firms after hotter-than-expected inflation data</title>
       <pubDate>2026-12-23 22:29:26</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-22 10:24:09</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/sterling-today-pound-edges-up-before-us-inflation-data-shrugs-off-gdp-revision-5099843</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXNPEC2T0WN_M.jpg" length="19910" type="image/jpeg"/>
-      <title>Bank of America flags a potential rebound in the EUR/USD</title>
-      <pubDate>2026-12-22 09:20:35</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/bank-of-america-flags-a-potential-rebound-in-the-eurusd-93CH-5099768</link>
     </item>
   </channel>
 </rss>
