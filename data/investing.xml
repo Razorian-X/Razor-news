@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM67141_L.jpg" length="48280" type="image/jpeg"/>
+      <title>Chinese yuan weakens as U.S. chip restrictions spur trade war fears</title>
+      <pubDate>2026-12-25 08:07:09</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/chinese-yuan-weakens-as-us-chip-restrictions-spur-trade-war-fears-5104072</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM3R0Z9_1200_L.jpg" length="155694" type="image/jpeg"/>
       <title>Dollar eases as China trade truce lifts yuan, inflation limits losses</title>
       <pubDate>2026-12-24 22:26:04</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-23 06:49:20</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/australias-perpetual-faces-kkr-court-action-over-scrapped-a218-billion-deal-5101973</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMBL1O4_L.jpg" length="94197" type="image/jpeg"/>
-      <title>Bitcoin rises 6% to $47,580</title>
-      <pubDate>2026-12-22 22:12:25</pubDate>
-      <author>Reuters</author>
-      <link>https://www.investing.com/news/forex-news/bitcoin-rises-6-to-47580-5101284</link>
     </item>
   </channel>
 </rss>
