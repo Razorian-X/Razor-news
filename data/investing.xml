@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPED560CA-ORUBS_M.jpg" length="29754" type="image/jpeg"/>
+      <title>Citi’s 2027 USD/JPY forecast: Key rate drivers and currency targets</title>
+      <pubDate>2026-12-26 07:33:52</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/citis-2027-usdjpy-forecast-key-rate-drivers-and-currency-targets-5104134</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEM67141_L.jpg" length="48280" type="image/jpeg"/>
       <title>Chinese yuan weakens as U.S. chip restrictions spur trade war fears</title>
       <pubDate>2026-12-25 08:07:09</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-23 10:01:16</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/sterling-today-pound-slips-as-dollar-firms-before-us-inflation-data-5102060</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5713J_1200_L.jpg" length="142590" type="image/jpeg"/>
-      <title>Australia’s Perpetual faces KKR court action over scrapped A$2.18 billion deal</title>
-      <pubDate>2026-12-23 06:49:20</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/australias-perpetual-faces-kkr-court-action-over-scrapped-a218-billion-deal-5101973</link>
     </item>
   </channel>
 </rss>
