@@ -4,6 +4,20 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L0UH_1200_L.jpg" length="117769" type="image/jpeg"/>
+      <title>Asia FX: Yen approaches five-month low as BOJ flags inflation risks from currency</title>
+      <pubDate>2026-12-28 07:22:24</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEI710GL_L.jpg" length="74248" type="image/jpeg"/>
+      <title>Yen briefly hits 5-month low after BOJ policy signals</title>
+      <pubDate>2026-12-28 02:21:22</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/yen-briefly-hits-5month-low-after-boj-policy-signals-5104233</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPED560CA-ORUBS_M.jpg" length="29754" type="image/jpeg"/>
       <title>Citi’s 2027 USD/JPY forecast: Key rate drivers and currency targets</title>
       <pubDate>2026-12-26 07:33:52</pubDate>
@@ -58,20 +72,6 @@
       <pubDate>2026-12-23 16:03:48</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/latin-american-currencies-mixed-as-inflation-pressures-persist-93CH-5102601</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXNPEM9S2I6_1200_L.jpg" length="115205" type="image/jpeg"/>
-      <title>How Citi sees the U.S. dollar trading next</title>
-      <pubDate>2026-12-23 15:06:18</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/how-citi-sees-the-us-dollar-trading-next-5102550</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPED5S049_M.jpg" length="20911" type="image/jpeg"/>
-      <title>Sterling today: Pound slips as dollar firms before U.S. inflation data</title>
-      <pubDate>2026-12-23 10:01:16</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/sterling-today-pound-slips-as-dollar-firms-before-us-inflation-data-5102060</link>
     </item>
   </channel>
 </rss>
