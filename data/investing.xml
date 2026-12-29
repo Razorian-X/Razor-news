@@ -4,11 +4,25 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM0K0SJ_1200_L.jpg" length="216626" type="image/jpeg"/>
+      <title>Dollar holds firm as Cuba strike and chip dispute rattle markets</title>
+      <pubDate>2026-12-29 10:20:12</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asia-fx-yen-nears-intervention-threshold-as-cuba-strikes-bolster-dollar-demand-5105733</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMBS01Q_L.jpg" length="62760" type="image/jpeg"/>
-      <title>Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers</title>
-      <pubDate>2026-12-29 01:06:19</pubDate>
+      <title>Dollar pauses after rally as investors take Cuba strike in stride </title>
+      <pubDate>2026-12-29 09:54:42</pubDate>
       <author>Reuters</author>
       <link>https://www.investing.com/news/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safehaven-demand-yen-lingers-5105642</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEB130SR_M.jpg" length="28032" type="image/jpeg"/>
+      <title>Euro yields edge higher toward 1-month peaks as Cuba risks fades</title>
+      <pubDate>2026-12-29 09:34:44</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/euro-yields-edge-higher-toward-1month-peaks-as-cuba-risks-fades-5105816</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L0UH_1200_L.jpg" length="117769" type="image/jpeg"/>
@@ -58,20 +72,6 @@
       <pubDate>2026-12-24 13:32:59</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/rbi-sells-net-238b-in-forex-market-in-october-93CH-5103862</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM240V7_1200_L.jpg" length="98395" type="image/jpeg"/>
-      <title>U.S. yields hover above 5% after hitting two-week highs on sticky inflation fears</title>
-      <pubDate>2026-12-24 13:14:44</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/us-yields-hover-above-5-after-hitting-twoweek-highs-on-sticky-inflation-fears-5103843</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM540RW_1200_L.jpg" length="124149" type="image/jpeg"/>
-      <title>U.S. dollar firms after hotter-than-expected inflation data</title>
-      <pubDate>2026-12-23 22:29:26</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asian-fx-mostly-steady-as-dollar-holds-near-21month-high-ahead-of-us-inflation-5101948</link>
     </item>
   </channel>
 </rss>
