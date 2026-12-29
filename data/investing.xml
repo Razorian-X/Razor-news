@@ -4,9 +4,16 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMBS01Q_L.jpg" length="62760" type="image/jpeg"/>
+      <title>Dollar stands strong as strikes on Cuba lift safe-haven demand, yen lingers</title>
+      <pubDate>2026-12-29 01:06:19</pubDate>
+      <author>Reuters</author>
+      <link>https://www.investing.com/news/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safehaven-demand-yen-lingers-5105642</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L0UH_1200_L.jpg" length="117769" type="image/jpeg"/>
       <title>Dollar rises as chip curbs and US strike on Cuba hit risk appetite</title>
-      <pubDate>2026-12-28 11:27:09</pubDate>
+      <pubDate>2026-12-28 22:17:21</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237</link>
     </item>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-23 22:29:26</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asian-fx-mostly-steady-as-dollar-holds-near-21month-high-ahead-of-us-inflation-5101948</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM0Q1A2_1200_L.jpg" length="222637" type="image/jpeg"/>
-      <title>Latin American currencies mixed as inflation pressures persist</title>
-      <pubDate>2026-12-23 16:03:48</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/latin-american-currencies-mixed-as-inflation-pressures-persist-93CH-5102601</link>
     </item>
   </channel>
 </rss>
