@@ -4,6 +4,13 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4A0SE_1200_L.jpg" length="109381" type="image/jpeg"/>
+      <title>Asian FX: Yen nears intervention levels as dollar heads for decade-best year</title>
+      <pubDate>2026-12-30 04:30:20</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM0K0SJ_1200_L.jpg" length="216626" type="image/jpeg"/>
       <title>Dollar holds firm as Cuba strike and chip dispute rattle markets</title>
       <pubDate>2026-12-29 22:11:11</pubDate>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-24 22:26:04</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/asian-currencies-gain-as-dollar-retreats-after-us-inflation-data-won-yuan-lead-5103658</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/canada_M_1440050251.jpg" length="28434" type="image/jpeg"/>
-      <title>Loonie steady as growth worries and firm US dollar restrain gains on Christmas Eve</title>
-      <pubDate>2026-12-24 16:20:09</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/loonie-steady-as-growth-worries-and-firm-us-dollar-restrain-gains-on-christmas-eve-5103966</link>
     </item>
   </channel>
 </rss>
