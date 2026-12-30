@@ -4,18 +4,25 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPED5C02E_M.jpg" length="20436" type="image/jpeg"/>
+      <title>Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes</title>
+      <pubDate>2026-12-30 21:42:35</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/loonie-weakens-slightly-amid-climb-in-the-us-dollar-after-hawkish-fed-minutes-5108007</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4A0SE_1200_L.jpg" length="109381" type="image/jpeg"/>
+      <title>Dollar holds near 22-month high as Fed minutes show more rate hikes likely</title>
+      <pubDate>2026-12-30 19:19:17</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L113_1200_L.jpg" length="161708" type="image/jpeg"/>
       <title>Treasury yields rise for second day as investors brace for Fed minutes</title>
       <pubDate>2026-12-30 14:20:39</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/euro-yields-hover-near-1month-highs-capping-inflationscarred-2026-5107181</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM4A0SE_1200_L.jpg" length="109381" type="image/jpeg"/>
-      <title>Dollar hovers near 22-month high before minutes, on track for decade-best year</title>
-      <pubDate>2026-12-30 10:53:03</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asian-fx-yen-nears-intervention-levels-as-dollar-heads-for-decadebest-year-5107083</link>
     </item>
     <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPED040HO_M.jpg" length="14808" type="image/jpeg"/>
@@ -65,13 +72,6 @@
       <pubDate>2026-12-28 02:21:22</pubDate>
       <author>Investing.com</author>
       <link>https://www.investing.com/news/forex-news/yen-briefly-hits-5month-low-after-boj-policy-signals-5104233</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPED560CA-ORUBS_M.jpg" length="29754" type="image/jpeg"/>
-      <title>Citi’s 2027 USD/JPY forecast: Key rate drivers and currency targets</title>
-      <pubDate>2026-12-26 07:33:52</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/citis-2027-usdjpy-forecast-key-rate-drivers-and-currency-targets-5104134</link>
     </item>
   </channel>
 </rss>
