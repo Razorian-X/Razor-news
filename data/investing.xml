@@ -4,6 +4,34 @@
     <title>Forex News</title>
     <link>https://www.investing.com</link>
     <item>
+      <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMBU02T_L.jpg" length="90903" type="image/jpeg"/>
+      <title>Trump hits refined copper imports with 15% import tariff</title>
+      <pubDate>2026-12-31 10:18:21</pubDate>
+      <author>Reuters</author>
+      <link>https://www.investing.com/news/forex-news/trump-signs-proclamation-imposing-15-import-duty-on-refined-copper-from-january-1-5108443</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/trkd-images/LYNXMPEMBU077_L.jpg" length="79188" type="image/jpeg"/>
+      <title>Reaction to US imposing import tariffs on refined copper</title>
+      <pubDate>2026-12-31 09:54:31</pubDate>
+      <author>Reuters</author>
+      <link>https://www.investing.com/news/forex-news/reaction-to-us-imposing-import-tariffs-on-refined-copper-5108465</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPED9503H_M.jpg" length="18301" type="image/jpeg"/>
+      <title>Sterling today: Pound heads for worst year since 2022 as dollar dominates</title>
+      <pubDate>2026-12-31 09:52:09</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/sterling-today-pound-heads-for-worst-year-since-2022-as-dollar-dominates-5108543</link>
+    </item>
+    <item>
+      <enclosure url="https://content-media.investing.com/news/LYNXMPEM3N0M0_1200_L.jpg" length="153918" type="image/jpeg"/>
+      <title>Asian currencies mixed as dollar eyes best year since 2015; yen nears intervention</title>
+      <pubDate>2026-12-31 07:32:23</pubDate>
+      <author>Investing.com</author>
+      <link>https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458</link>
+    </item>
+    <item>
       <enclosure url="https://content-media.investing.com/news/LYNXMPED5C02E_M.jpg" length="20436" type="image/jpeg"/>
       <title>Loonie weakens slightly amid climb in the U.S. dollar after hawkish Fed minutes</title>
       <pubDate>2026-12-30 21:42:35</pubDate>
@@ -44,34 +72,6 @@
       <pubDate>2026-12-29 19:36:38</pubDate>
       <author>Reuters</author>
       <link>https://www.investing.com/news/forex-news/dollar-stands-strong-as-strikes-on-cuba-lift-safehaven-demand-yen-lingers-5105642</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5H1MW_1200_L.jpg" length="128867" type="image/jpeg"/>
-      <title>Treasury yields jump to multi-week highs as haven demand fades, inflation worries</title>
-      <pubDate>2026-12-29 14:13:59</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/euro-yields-edge-higher-toward-1month-peaks-as-cuba-risks-fades-5105816</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPED5S049_M.jpg" length="20911" type="image/jpeg"/>
-      <title>Sterling today: Pound inches up as Fed outlook and global tensions cap gains</title>
-      <pubDate>2026-12-29 10:34:10</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/sterling-today-pound-inches-up-as-fed-outlook-and-global-tensions-cap-gains-5105836</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/LYNXMPEM5L0UH_1200_L.jpg" length="117769" type="image/jpeg"/>
-      <title>Dollar rises as chip curbs and US strike on Cuba hit risk appetite</title>
-      <pubDate>2026-12-28 22:17:21</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/asia-fx-yen-hits-5month-low-as-boj-flags-inflation-risks-from-currency-weakness-5104237</link>
-    </item>
-    <item>
-      <enclosure url="https://content-media.investing.com/news/moved_LYNXMPEI710GL_L.jpg" length="74248" type="image/jpeg"/>
-      <title>Yen briefly hits 5-month low after BOJ policy signals</title>
-      <pubDate>2026-12-28 02:21:22</pubDate>
-      <author>Investing.com</author>
-      <link>https://www.investing.com/news/forex-news/yen-briefly-hits-5month-low-after-boj-policy-signals-5104233</link>
     </item>
   </channel>
 </rss>
